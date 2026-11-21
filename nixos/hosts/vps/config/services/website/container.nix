@@ -25,8 +25,10 @@ in
 
         serviceConfig = {
             ExecStart = lib.getExe website;
+            EnvironmentFile = "/run/host/credentials/${websiteInstance.name}.secrets.env";
 
-            EnvironmentFile = [ "/run/host/credentials/${websiteInstance.credential}" ];
+            Restart = "on-failure";
+            RestartSec = "5s";
         };
     };
 }

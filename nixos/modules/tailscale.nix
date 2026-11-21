@@ -37,17 +37,22 @@
             cfg = config.services.tailscale.custom;
         in
         lib.mkIf (config.services.tailscale.enable) {
-            services.tailscale.extraUpFlags = [
+            # `tailscale up` (extraUpFlags) only runs while the node is logged out, so anything that can
+            # change after the first login has to go through `tailscale set`, which runs on every boot
+            services.tailscale.extraSetFlags = [
                 "--ssh=${lib.boolToString cfg.enableSsh}"
                 "--accept-dns=${lib.boolToString cfg.acceptDns}"
                 "--accept-routes=${lib.boolToString cfg.acceptRoutes}"
                 "--advertise-exit-node=${lib.boolToString cfg.advertiseExitNode}"
-            ]
-            ++ (lib.optional (
-                (builtins.length cfg.advertiseRoutes) > 0
-            ) "--advertise-routes=${builtins.concatStringsSep "," cfg.advertiseRoutes}")
-            ++ (lib.optional ((builtins.length cfg.advertiseTags) > 0)
-                "--advertise-tags=${builtins.concatStringsSep "," (builtins.map (t: "tag:" + t) cfg.advertiseTags)}"
-            );
+                # Always passed, so removing every route also clears them on the node
+                "--advertise-routes=${builtins.concatStringsSep "," cfg.advertiseRoutes}"
+            ];
+            # Tags can only be set by `tailscale up`
+            services.tailscale.extraUpFlags = lib.optional (
+                (builtins.length cfg.advertiseTags) > 0
+            ) "--advertise-tags=${builtins.concatStringsSep "," (builtins.map (t: "tag:" + t) cfg.advertiseTags)}";
+
+            # Stay active after running, so a deploy that changes the flags reruns it
+            systemd.services.tailscaled-set.serviceConfig.RemainAfterExit = true;
         };
 }

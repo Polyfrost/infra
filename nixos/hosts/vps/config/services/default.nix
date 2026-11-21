@@ -1,15 +1,15 @@
 {
     imports = [
         ./ips.nix
-        ./networking.nix
 
         ./backend
         ./caddy
         ./hydra
         ./monitoring
-        ./plus
-        ./plus-website
+        ./plus.nix
+        ./plus-website.nix
         ./polyhelper
+        ./polyhelper-v2
         ./postgres
         ./reposilite
         ./ursa

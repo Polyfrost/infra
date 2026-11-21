@@ -20,22 +20,17 @@
                 custom.nixos-containers.containers."ursa-minor-${name}" = {
                     config = ./container.nix;
 
-                    secrets = [
-                        {
-                            sops = "ursa/${name}.env";
-                            systemd = "ursa-secrets.env";
-                        }
-                    ];
+                    secrets = [ "ursa-minor-${name}/secrets.env" ];
 
                     specialArgs = {
                         ursaVariant = name;
                     };
                 };
 
-                sops.templates."ursa/${name}.env".content = ''
-                    URSA_SECRET=${config.sops.placeholder."ursa/secret"}
-                    URSA_HYPIXEL_TOKEN=${config.sops.placeholder."ursa/tokens/${name}"}
-                '';
+                sops.templates."ursa-minor-${name}/secrets.env".content = lib.generators.toKeyValue { } {
+                    URSA_SECRET = config.sops.placeholder."ursa/secret";
+                    URSA_HYPIXEL_TOKEN = config.sops.placeholder."ursa/tokens/${name}";
+                };
             }) instances
         );
 }

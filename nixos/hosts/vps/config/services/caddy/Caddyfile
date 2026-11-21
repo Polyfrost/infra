@@ -163,11 +163,8 @@ https://*.polyfrost.org {
 	#@forgejo host git.polyfrost.org
 	#@dex host dex.polyfrost.org
 	@plus host plus.polyfrost.org
-	@plus-staging host plus-staging.polyfrost.org
 	@plus-admin host plus-admin.polyfrost.org
-	@plus-admin-staging host plus-admin-staging.polyfrost.org
 	@store host store.polyfrost.org
-	@store-staging host store-staging.polyfrost.org
 	@hydra host hydra.polyfrost.org
 
 	# Handle all other containers
@@ -198,19 +195,7 @@ https://*.polyfrost.org {
 		}
 	}
 
-	handle @plus-staging {
-		reverse_proxy plus-staging.containers:8080 {
-			header_up X-Real-IP {client_ip}
-		}
-	}
-
 	handle @plus-admin {
-		file_server {
-			root /var/www/plus-admin-dashboard
-		}
-	}
-
-	handle @plus-admin-staging {
 		file_server {
 			root /var/www/plus-admin-dashboard
 		}
@@ -218,10 +203,6 @@ https://*.polyfrost.org {
 
 	handle @store {
 		reverse_proxy plus-website.containers:8080
-	}
-
-	handle @store-staging {
-		reverse_proxy plus-website-staging.containers:8080
 	}
 
 	handle @hydra {

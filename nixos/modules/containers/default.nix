@@ -122,19 +122,24 @@ in
             }
         ];
 
-        systemd.tmpfiles.settings."10-custom-containers" = builtins.listToAttrs (
+        systemd.tmpfiles.settings."10-custom-containers" = {
+            # Only root may reach the persistent dirs, which is enforced here rather than on each dir
+            "/var/lib/containers-persistent".d = {
+                user = "root";
+                group = "root";
+                mode = "0700";
+            };
+        }
+        // builtins.listToAttrs (
             builtins.foldl' (
                 acc: containerCfg:
                 acc
                 ++ builtins.map (
                     name:
-                    lib.nameValuePair "/var/lib/containers-persistent/${name}" {
-                        d = {
-                            user = "root";
-                            group = "root";
-                            mode = "0700";
-                        };
-                    }
+                    # No owner or mode: tmpfiles would otherwise reset existing dirs to them on every
+                    # deploy that changes tmpfiles, while their services (running as their own users)
+                    # only take them back on restart. That locked postgres out of its data dir once.
+                    lib.nameValuePair "/var/lib/containers-persistent/${name}" { d = { }; }
                 ) (builtins.attrNames containerCfg.persistentDirs)
             ) [ ] (builtins.attrValues cfg.containers)
         );

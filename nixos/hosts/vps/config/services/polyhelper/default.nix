@@ -46,7 +46,7 @@
                 '';
             };
             "/srv/polyhelper/.env"."f" = perms // {
-                mode = "0700"; # Ensure correct perms on the secrets file
+                mode = "0600"; # Ensure correct perms on the secrets file
             };
         };
 
@@ -91,7 +91,7 @@
     };
 
     # Backups
-    sops.templates."backups/polyhelper/repositories/polyhelper".content = ''
+    sops.templates."backups/restic/repositories/polyhelper".content = ''
         sftp:${config.sops.placeholder."backups/sftp/user"}@${
             config.sops.placeholder."backups/sftp/host"
         }:restic/polyhelper
@@ -100,7 +100,7 @@
         "password:${config.sops.secrets."backups/passwords/restic/polyhelper".path}"
         "ssh_private_key:${config.sops.secrets."backups/sftp/private_key".path}"
         "ssh_known_hosts:${config.sops.secrets."backups/sftp/known_hosts".path}"
-        "repository:${config.sops.templates."backups/polyhelper/repositories/polyhelper".path}"
+        "repository:${config.sops.templates."backups/restic/repositories/polyhelper".path}"
     ];
     services.restic.backups.polyhelper =
         let

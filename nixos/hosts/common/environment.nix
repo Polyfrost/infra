@@ -1,5 +1,5 @@
 {
-    # Set timezone to eastern time
+    # Set timezone to central time
     time.timeZone = "America/Chicago";
 
     # Set english UTF-8 locale

@@ -58,7 +58,7 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        plus.url = "github:Polyfrost/plus-backend/v1.11.0";
+        plus.url = "github:Polyfrost/plus-backend/v1.13.0";
         plus-staging.url = "github:Polyfrost/plus-backend?ref=main";
         ursa-minor = {
             # url = "github:NotEnoughUpdates/ursa-minor";
@@ -81,9 +81,8 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        # The store frontend. Pinned to a release tag; staging tracks HEAD.
         plus-website = {
-            url = "github:Polyfrost/plus-website/v1.1.6";
+            url = "github:Polyfrost/plus-website/v1.2.0";
             inputs = {
                 nixpkgs.follows = "nixpkgs";
                 flake-utils.follows = "flake-utils";
@@ -97,6 +96,13 @@
             };
         };
         plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard";
+        polyhelper = {
+            url = "github:Polyfrost/PolyHelperV2";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                flake-utils.follows = "flake-utils";
+            };
+        };
     };
 
     outputs =
@@ -121,25 +127,28 @@
         {
             hydraJobs = {
                 vps = self.nixosConfigurations.vps.config.system.build.toplevel;
+                vps-staging = self.nixosConfigurations.vps-staging.config.system.build.toplevel;
             };
 
-            nixosConfigurations = {
-                "vps" = nixpkgs.lib.nixosSystem (
-                    let
-                        system = "x86_64-linux";
-                    in
-                    {
-                        system = "x86_64-linux";
-                        pkgs = pkgsLinux;
-                        specialArgs = {
-                            inherit inputs system self;
-                            customUtils = utils;
+            nixosConfigurations =
+                let
+                    mkHost =
+                        path:
+                        nixpkgs.lib.nixosSystem rec {
+                            system = "x86_64-linux";
+                            pkgs = pkgsLinux;
+                            specialArgs = {
+                                inherit inputs system self;
+                                customUtils = utils;
+                            };
+
+                            modules = [ path ];
                         };
-
-                        modules = [ ./nixos/hosts/vps ];
-                    }
-                );
-            };
+                in
+                {
+                    "vps" = mkHost ./nixos/hosts/vps;
+                    "vps-staging" = mkHost ./nixos/hosts/vps-staging;
+                };
 
             colmenaHive = colmena.lib.makeHive {
                 meta = {
@@ -153,9 +162,8 @@
                     };
 
                     nodeSpecialArgs = {
-                        vps = {
-                            system = "x86_64-linux";
-                        };
+                        vps.system = "x86_64-linux";
+                        vps-staging.system = "x86_64-linux";
                     };
                 };
 
@@ -167,6 +175,16 @@
                     };
 
                     imports = [ ./nixos/hosts/vps ];
+                };
+
+                vps-staging = {
+                    deployment = {
+                        targetHost = "polyfrost-vps-staging";
+                        targetUser = "root";
+                        targetPort = 22;
+                    };
+
+                    imports = [ ./nixos/hosts/vps-staging ];
                 };
             };
 

@@ -4,6 +4,7 @@
     pkgs,
     inputs,
     system,
+    caddyfile,
     ...
 }:
 {
@@ -29,7 +30,7 @@
             hash = "sha256-Xr4KZ9t/jDU68zyyvCGAdvEjkPDU874zhnNBdj2czYc=";
         };
 
-        configFile = ./Caddyfile;
+        configFile = caddyfile;
     };
 
     # Pass secrets through the systemd service's credentials
@@ -38,6 +39,9 @@
         environment = {
             # Provided dynamically to caddy to allow for overrides when testing
             ACME_DIRECTORY = "https://acme-v02.api.letsencrypt.org/directory";
+        }
+        # Only hosts running vector get access logs shipped to it
+        // lib.optionalAttrs (ips.v6.containers ? vector) {
             VECTOR_URL = "tcp/[${ips.v6.containers.vector}]:9000";
         };
     };

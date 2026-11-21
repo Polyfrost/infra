@@ -25,13 +25,11 @@ in
         environment = {
             BIND_ADDR = "[::]:8080";
             CLIENT_IP_SOURCE = "XRealIp";
-            DATABASE_URL = "postgresql://${plusInstance.db}@[${ips.v6.containers.postgres}]:5432/${plusInstance.db}";
+            # Database and user are named after the container
+            DATABASE_URL = "postgresql://${plusInstance.name}@[${ips.v6.containers.postgres}]:5432/${plusInstance.name}";
 
-            S3_BUCKET_NAME = plusInstance.s3Bucket;
             S3_BUCKET_REGION = "auto";
             RUST_LOG = "debug,sea_orm=debug,sqlx=warn";
-
-            CORS_ORIGINS = plusInstance.corsOrigins;
 
             # Admin-panel settings; StateDirectory below makes it writable under DynamicUser
             SETTINGS_PATH = "/var/lib/plus/settings.json";
@@ -49,8 +47,8 @@ in
                 also, you can message us directly here! you can only send 1 message per 3 days, so be wise with what you say (but feel free to send us anything you feel is "dumb", we like hearing stuff like that)'';
         }
         // lib.optionalAttrs hasRenderService { RENDER_SERVICE_URL = "http://127.0.0.1:8090"; }
-        # The payment provider's settings, which differ per instance.
-        // (plusInstance.extraEnv or { });
+        # Per-instance settings from the host (payment provider, URLs, S3 bucket, ...)
+        // plusInstance.environment;
 
         serviceConfig = {
             EnvironmentFile = "/run/host/credentials/${plusInstance.name}.secrets.env";
@@ -65,7 +63,7 @@ in
             Restart = "on-failure";
             RestartSec = "5s";
 
-            ExecStart = [ "${lib.getExe pkgs'.default} serve" ];
+            ExecStart = "${lib.getExe pkgs'.default} serve";
         };
     };
 
@@ -89,7 +87,7 @@ in
 
             RuntimeDirectory = "plus-render";
 
-            ExecStart = [ "${lib.getExe pkgs'.render-service}" ];
+            ExecStart = lib.getExe pkgs'.render-service;
         };
     };
 }

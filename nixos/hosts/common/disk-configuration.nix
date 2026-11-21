@@ -3,7 +3,6 @@
         disk = {
             main = {
                 type = "disk";
-                device = "/dev/vda"; # netcup virtio disk; check with `lsblk`
                 content = {
                     type = "gpt";
                     partitions = {

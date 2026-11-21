@@ -32,7 +32,7 @@
             rateLimitTimeout = 300;
             rateLimitBucket = 20; # TODO collect metrics and reduce if possible
 
-            environmentFile = "/run/host/credentials/ursa-secrets.env";
+            environmentFile = "/run/host/credentials/ursa-minor-${ursaVariant}.secrets.env";
         };
     };
 }

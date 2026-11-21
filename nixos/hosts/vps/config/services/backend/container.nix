@@ -15,6 +15,11 @@
             BACKEND_INTERNAL_MAVEN_URL = "http://[${ips.v6.containers.reposilite}]:8080";
         };
 
-        serviceConfig.ExecStart = [ "${lib.getExe inputs.backend.packages.${system}.default}" ];
+        serviceConfig = {
+            ExecStart = lib.getExe inputs.backend.packages.${system}.default;
+
+            Restart = "on-failure";
+            RestartSec = "5s";
+        };
     };
 }

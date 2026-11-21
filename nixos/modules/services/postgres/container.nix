@@ -1,19 +1,10 @@
 {
     lib,
-    ips,
     customUtils,
+    databases,
     ...
 }:
 let
-    databases = {
-        "grafana" = ips.v6.containers.monitoring;
-        "reposilite" = ips.v6.containers.reposilite;
-        "forgejo" = ips.v6.containers.forgejo;
-        "dex" = ips.v6.containers.dex;
-        "plus" = ips.v6.containers.plus;
-        "plus-staging" = ips.v6.containers."plus-staging";
-        "hydra" = ips.v6.host;
-    };
     mkAuthEntry =
         { name, value }:
         {

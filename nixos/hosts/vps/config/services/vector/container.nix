@@ -13,7 +13,6 @@
     # Automatically download and update GeoIP databases
     systemd.services.geoipupdate.serviceConfig.LoadCredential = [
         "maxmind_license_key:vector.maxmind_license_key"
-        "maxmind_account_id:vector.maxmind_account_id"
     ];
     services.geoipupdate = {
         enable = true;

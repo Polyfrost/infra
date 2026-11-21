@@ -421,11 +421,11 @@
         "treefmt-nix": "treefmt-nix_3"
       },
       "locked": {
-        "lastModified": 1794820057,
-        "narHash": "sha256-X5NsKyRCWfu+Q291B/pqdCWJ0k2hSeg9EUp0ikgkTE4=",
+        "lastModified": 1794995249,
+        "narHash": "sha256-dhj+MRdV4b3e0Ux/VKdv+3HI5c9UiYjB1FPfbHRbrVE=",
         "owner": "nix-community",
         "repo": "nixos-facter",
-        "rev": "e4368f15a9b6f0ee2c37768785389fd76f464b2a",
+        "rev": "83486c3e1db3c4fd43f71068b500e0abddc8a9c8",
         "type": "github"
       },
       "original": {
@@ -577,11 +577,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1794537146,
-        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
+        "lastModified": 1794890597,
+        "narHash": "sha256-lME2lHoDHAaSHP3/okgiVoJ0icVEvsQH8LeU3We7tcc=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+        "rev": "04906337b6d53e8bb0eaf0470ae9f070a4d4eb55",
         "type": "github"
       },
       "original": {
@@ -680,16 +680,16 @@
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
-        "lastModified": 1794522697,
-        "narHash": "sha256-iGh3BOtypO83sV657DnSsQhjjd0kOUby/Il97uem7iU=",
+        "lastModified": 1795044173,
+        "narHash": "sha256-oSFEehqdjRehJpSO9ixA3KUfgFycWRYRxBRzEgyXPeo=",
         "owner": "Polyfrost",
         "repo": "plus-backend",
-        "rev": "8ab6c503a5a8fa9e3923ebeea9b710e083f9ccf8",
+        "rev": "bea267f846e712a9e89f6580e8b8183da020ca05",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v1.11.0",
+        "ref": "v1.13.0",
         "repo": "plus-backend",
         "type": "github"
       }
@@ -700,11 +700,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1794942689,
-        "narHash": "sha256-xDO7Yc2YaHLWH8d98VFLvx7thZf/rRMrnfMbybHkYLw=",
+        "lastModified": 1795044261,
+        "narHash": "sha256-o3hu8Sx1P9YJfKYPY5kVJ4jl7n8rjCO2aOxcSvOrKx8=",
         "owner": "Polyfrost",
         "repo": "plus-admin-dashboard",
-        "rev": "4732415d841d7a8d70667a5404013e1679b6e498",
+        "rev": "d360a2fe8cf2f2471ccb63babf3fb5e3524f59df",
         "type": "github"
       },
       "original": {
@@ -722,11 +722,11 @@
         "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
-        "lastModified": 1794947910,
-        "narHash": "sha256-ayMjYKvXFMTJkOGN13DJcz7k8VAapW4o9jCSJOsULq8=",
+        "lastModified": 1795044173,
+        "narHash": "sha256-oSFEehqdjRehJpSO9ixA3KUfgFycWRYRxBRzEgyXPeo=",
         "owner": "Polyfrost",
         "repo": "plus-backend",
-        "rev": "207bd5c3e9b592e4011371537638e8b9eccce021",
+        "rev": "bea267f846e712a9e89f6580e8b8183da020ca05",
         "type": "github"
       },
       "original": {
@@ -746,16 +746,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1789810223,
-        "narHash": "sha256-nwB88ELcC+D4hXF3Depo2vMixLttMQ8zuNxTsI/k8yY=",
+        "lastModified": 1794949118,
+        "narHash": "sha256-O70W6tGr42KKvupPPH8RnuFZ8VtDWCxHxto9QqRy/58=",
         "owner": "Polyfrost",
         "repo": "plus-website",
-        "rev": "34ee1b81484ca0f09be7a8f157c7fed8b871bd34",
+        "rev": "16a9a4f4b5fd4cc7633d49bfbc8877d502b578e1",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v1.1.6",
+        "ref": "v1.2.0",
         "repo": "plus-website",
         "type": "github"
       }
@@ -833,6 +833,29 @@
         "type": "github"
       }
     },
+    "polyhelper": {
+      "inputs": {
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795294728,
+        "narHash": "sha256-wHRFdAwwNCQOXqzxSIGnWCcPCV9DFxMB6ydZ3IoY6uk=",
+        "owner": "Polyfrost",
+        "repo": "PolyHelperV2",
+        "rev": "8f2e5b0207f47d0e6c3b69ada77287fedecac92b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Polyfrost",
+        "repo": "PolyHelperV2",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "backend": "backend",
@@ -852,6 +875,7 @@
         "plus-staging": "plus-staging",
         "plus-website": "plus-website",
         "plus-website-staging": "plus-website-staging",
+        "polyhelper": "polyhelper",
         "sops-nix": "sops-nix",
         "treefmt-nix": "treefmt-nix_6",
         "ursa-minor": "ursa-minor",
@@ -1178,11 +1202,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791885023,
-        "narHash": "sha256-C3alQ2MEt0zVrUSho5NUDo3jmhbff72++bfwoqT9Omo=",
+        "lastModified": 1795017206,
+        "narHash": "sha256-WSBJcYjPRxGetDNxVzKnRPs1TQasQQlAC25W/S4W6YE=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "0d6d739a833ba9a9c93034862e4a7b061a062a1c",
+        "rev": "0ba5d67225c3f5c88eb134e1a665a379bfd3bea9",
         "type": "github"
       },
       "original": {

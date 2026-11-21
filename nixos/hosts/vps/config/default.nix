@@ -2,11 +2,7 @@
     imports = [
         ./services
 
-        ./bootloader.nix
-        ./environment.nix
+        ./container-firewall.nix
         ./networking.nix
-        ./nix.nix
-        ./packages.nix
-        ./users.nix
     ];
 }

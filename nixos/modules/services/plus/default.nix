@@ -1,0 +1,64 @@
+{ config, lib, ... }:
+let
+    instances = config.custom.services.plus.instances;
+    ips = config.custom.nixos-containers.networking.addresses;
+
+    # Environment variable -> sops secret (under the instance's name) for each instance's secrets.env
+    secretEnv = {
+        ADMIN_PASSWORD = "admin_password";
+        PAYNOW_API_KEY = "paynow/api_key";
+        PAYNOW_WEBHOOK_SECRET = "paynow/webhook_secret";
+        S3_BUCKET_ENDPOINT = "s3/endpoint";
+        AWS_ACCESS_KEY_ID = "s3/access_key_id";
+        AWS_SECRET_ACCESS_KEY = "s3/access_key_secret";
+        DISCORD_CLIENT_ID = "discord/client_id";
+        DISCORD_CLIENT_SECRET = "discord/client_secret";
+        EOS_TRUSTED_CLIENT_ID = "eos/trusted_client_id";
+        EOS_TRUSTED_CLIENT_SECRET = "eos/trusted_client_secret";
+        EOS_DEPLOYMENT_ID = "eos/deployment_id";
+    };
+in
+{
+    options.custom.services.plus.instances = lib.mkOption {
+        description = ''
+            Plus backend instances, keyed by container name (which is also the subdomain and the prefix of
+            its secrets). Each gets its own container and database in the postgres container.
+        '';
+        default = { };
+        type = lib.types.attrsOf lib.types.attrs;
+    };
+
+    config = {
+        custom.nixos-containers.containers = lib.mapAttrs (name: instance: {
+            config = ./container.nix;
+
+            secrets = [ "${name}/secrets.env" ];
+
+            dependencies = [ "container@postgres.service" ];
+
+            # Admin-panel settings.json, which would otherwise be lost as containers are ephemeral
+            persistentDirs.${name} = "/var/lib/private/plus";
+
+            specialArgs.plusInstance = instance // {
+                inherit name;
+            };
+        }) instances;
+
+        custom.services.postgres.databases = lib.mapAttrs (name: _: ips.v6.containers.${name}) instances;
+
+        sops.secrets = lib.mkMerge (
+            lib.mapAttrsToList (
+                name: _: lib.genAttrs (builtins.map (secret: "${name}/${secret}") (builtins.attrValues secretEnv)) (_: { })
+            ) instances
+        );
+
+        sops.templates = lib.mapAttrs' (
+            name: _:
+            lib.nameValuePair "${name}/secrets.env" {
+                content = lib.generators.toKeyValue { } (
+                    builtins.mapAttrs (_: secret: config.sops.placeholder."${name}/${secret}") secretEnv
+                );
+            }
+        ) instances;
+    };
+}

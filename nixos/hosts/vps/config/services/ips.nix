@@ -17,10 +17,11 @@
             "forgejo" # unused
             "dex" # unused
             "plus"
-            "plus-staging"
+            "plus-staging" # moved to vps-staging
             "plus-website"
-            "plus-website-staging"
+            "plus-website-staging" # moved to vps-staging
             "website-redesign"
+            "polyhelper-v2"
         ];
 
         v4.cidr = "172.25.0.0/24";

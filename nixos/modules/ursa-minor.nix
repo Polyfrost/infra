@@ -14,7 +14,7 @@
             settings = {
                 address = lib.mkOption {
                     description = "The address for the service to bind to";
-                    default = "172.0.0.1";
+                    default = "127.0.0.1";
                     type = lib.types.str;
                 };
 
@@ -57,7 +57,7 @@
                 environmentFile = lib.mkOption {
                     description = "A file path to load as environment variables for the ursa minor process. This should include URSA_SECRET and URSA_HYPIXEL_TOKEN as secrets.";
                     default = null;
-                    type = lib.types.path;
+                    type = lib.types.nullOr lib.types.path;
                 };
             };
         };
@@ -99,8 +99,8 @@
                 };
 
                 serviceConfig = {
-                    ExecStart = [ "${lib.getExe cfg.package} run-server" ];
-                    EnvironmentFile = [ cfg.settings.environmentFile ];
+                    ExecStart = "${lib.getExe cfg.package} run-server";
+                    EnvironmentFile = lib.mkIf (cfg.settings.environmentFile != null) cfg.settings.environmentFile;
 
                     User = "ursa-minor";
                     Group = "ursa-minor";
@@ -111,7 +111,7 @@
                     # Systemd Hardening
                     RemoveIPC = true;
                     PrivateTmp = true;
-                    RestricSUIDSGID = true;
+                    RestrictSUIDSGID = true;
                     ProtectSystem = "strict";
                     ProtectHome = true;
                     PrivateDevices = true;
