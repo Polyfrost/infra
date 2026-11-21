@@ -5,6 +5,9 @@
     system,
     ...
 }:
+let
+    polyhelper = inputs.polyhelper.packages.${system}.default;
+in
 {
     systemd.services.polyhelper = {
         wantedBy = [ "multi-user.target" ];
@@ -12,19 +15,28 @@
         after = [ "network-online.target" ];
         wants = [ "network-online.target" ];
 
-        # Don't crash-loop before an admin has written the config
-        unitConfig.ConditionPathExists = "/var/lib/private/polyhelper-v2/config.json";
-
         serviceConfig = {
             # The bot works relative to its working directory: config.json, data/, and the links to
             # its code that the package's wrapper creates there
-            ExecStart = lib.getExe inputs.polyhelper.packages.${system}.default;
+            ExecStart = lib.getExe polyhelper;
             WorkingDirectory = "%S/polyhelper-v2";
 
             DynamicUser = true;
             StateDirectory = "polyhelper-v2";
-            # Files placed by hand are owned by root, so hand everything to the service's user
-            ExecStartPre = "+${lib.getExe' pkgs.coreutils "chown"} -R --reference=%S/polyhelper-v2 %S/polyhelper-v2";
+            ExecStartPre = [
+                # Merge the settings from the host over the bot's own config (or the example on first start)
+                "+${pkgs.writeShellScript "polyhelper-v2-config" ''
+                    set -euo pipefail
+                    umask 077
+                    cfg="$STATE_DIRECTORY/config.json"
+                    base="$cfg"
+                    [ -e "$cfg" ] || base=${polyhelper}/share/polyhelper/config.example.json
+                    ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$base" /run/host/credentials/polyhelper-v2.config.json > "$cfg.tmp"
+                    mv "$cfg.tmp" "$cfg"
+                ''}"
+                # Files placed by hand (or above) are owned by root, so hand everything to the service's user
+                "+${lib.getExe' pkgs.coreutils "chown"} -R --reference=%S/polyhelper-v2 %S/polyhelper-v2"
+            ];
 
             # Also covers the bot exiting with 1 after migrating its config, which it expects to restart it
             Restart = "on-failure";

@@ -79,6 +79,10 @@ backups:
 tailscale:
     oauth_key: ENC[AES256_GCM,data:mbjaTJqb+p+3/IZP+i8L7oEZcnAVmSl7yl8p12IZOyV8g/aTXSRp4oR66uCEGcM7QzdKrLRnn4+jUDV8/8HL,iv:nZin+IdG+rdG3h5+DFbpfx47vdFdsLz6FBFR+/N09V4=,tag:ydBPDJOA1mMemTYNAQvoIw==,type:str]
     testing_oauth_key: ENC[AES256_GCM,data:S7K24g87vGWuV+AFnNX4oWGLzyLQEVpN+T8TnZRqIGzu7gscyj4Stij4pCpYxDRDd0hTvImh9rrIl+gqErasDg==,iv:WQVg9z3fZJb7t29qbZR/dJGgnw7xvRhnwArCJ729+tM=,tag:TSOJahAbGARRgytOiu26yA==,type:str]
+polyhelper-v2:
+    discord_token: ENC[AES256_GCM,data:toaN2/02jVDnNyb3PehdgaUY8sHOgvOokRMJgE2RZyRAU/y3aShmKBDOckqx0OCxzonRJXuIrQdV/fhVfErmFPSAagm3NIiA,iv:zEF9DMUleApruYP6N0k6cJvTsbgYdtFWdgiMcJ37pFA=,tag:ngEYltZK5vPh2diuE70OBA==,type:str]
+    anthropic_api_key: ENC[AES256_GCM,data:UjWxDPN1uiEj62neEpGcICJ+IjucqPDqpm00qRF++9E3cHnPjLgvaoSAitYG0MGBfjqT8tRiTov06YCpdM/HKm+Kk+9KY7B0kfpIIf96XVxDoXgH1ecuvsAegbXQjrl2JjRvLrv7/JGmqA==,iv:Kn92+VXo3/UAlPRAeYtPRYcPDLxWS6Zh0GvRSk4pT7c=,tag:fG3ageOmc2nOQjiGLJe+1A==,type:str]
+    github_token: ENC[AES256_GCM,data:YYS90akMzC1MvbW6qZw8aD2jJ2k4AoNPlo6g0YYJkd1TZS935/lzB5UBqddnIBtAj9BoyVpMyo0Zi3h53ugockKm1dQTcDg0O7QNRxAJvPQFhV6hGudr8+UfbYju,iv:mPPltejag53ug2kjtWp3SZounLj654zQ5NZXMavymKw=,tag:7DAqMbSV0qpB7edg6f5W6g==,type:str]
 #ENC[AES256_GCM,data:TjpzK9LvG/vQ,iv:evTl7pzJ1bHv8OaGVuz4oAxtli+MUhJnLeS4XE6yYFk=,tag:WyFpa5Rj3Fx7meniUWsw6w==,type:comment]
 #ENC[AES256_GCM,data:AYpgLyCJ4hZ+/PWWMhDPymBKNVwqGPtM+KJskjnjz8HePb/k1DHuKijl6Lnyx542YLL8dB5ga81r6SPlJ+8sscJNSA6n3AFlZk6r7SHhplKgHaM2,iv:ES/lfPmRZxwSUyq0NEUa+mQa4Jq6gOHqwiCWBvtJuik=,tag:/ensWJCwZWbe7LYLS68hOQ==,type:comment]
 #ENC[AES256_GCM,data:JOzTuKtNwMYCCH18JPOqKw64EIxDPZypKE7slDmIAYQvJEgxbaEg6syIV66sS/3FFv24suzOkSLqO+gnu34BUmP2/bIW+LUYdk2Roh9b/szhMzYdG0ojFMQ3ZGOc,iv:wkL0SZRfeADDb6wW5+IpHUXT/b2xweb/g6fd/cL/yOk=,tag:DLK2Lv2mBUzZ45RSjChVeQ==,type:comment]
@@ -117,8 +121,8 @@ sops:
             Wmf9jaBQdgm/dLcghyB7mp4gpPvd/d9A7IYRWrH0rY2Cp/Ng2u/GvA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1v3rwucwe2luzsp2uv834gt9tktf95qcvw78fsg6t2k2fq07z8eas83rz5l
-    lastmodified: "2026-11-04T22:20:19Z"
-    mac: ENC[AES256_GCM,data:gzbiN83ARF5ixVM87+Dz2dIh8dJoSmmNz3HYkhJGlRpaNwR1A1qcljbVtJMtfL0VIgggtTis3E5P9BuN84N3YZ/cGSHqf8tuYdvxzx18S7XmLXmzj5X0oqmM9Uwot5w9LhL5FWHz+yznEB2KbNPBhpflewp3dh4wCAjXIpF07/8=,iv:oPpDVvsiFsXjYbYVu2aQ5RtFw/ku1rQyjh06Q50goQk=,tag:SFDGeSPQTEwunZAgmiD8lQ==,type:str]
+    lastmodified: "2026-11-21T21:31:20Z"
+    mac: ENC[AES256_GCM,data:BDYSGjvAo0aVKHhXdWfEdNo6FQP8tJis9aJ4cVM14qlPGcBeHBuynAM3lmxvTH00YQs3TxQWbsQIU4COC0JJ3YjiN4zLUeSIT1W3BqjGe882MIX/PwtiV1gt7tKPr50o5luNk6p+mkgo24heU4Ou0kQQUiHPZOihHK8crTvCZgA=,iv:vVcVE2S7/iK3TPo5+5N+28N/8IaY57VwLKTYDRf1MJg=,tag:NnEb4IEXAD0CJtgabt25HA==,type:str]
     pgp:
         - created_at: "2026-07-08T04:10:08Z"
           enc: |-
