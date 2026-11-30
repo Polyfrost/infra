@@ -19,6 +19,10 @@
             "${ips.v6.host}" = [ "host.containers" ];
         };
 
+    # Every proxied websocket takes an outgoing port per upstream address, and the default range (28k) ran out
+    # during a reconnect surge. Starts above caddy's own ports (e.g. the admin API on 2019).
+    boot.kernel.sysctl."net.ipv4.ip_local_port_range" = "10240 65535";
+
     services.caddy = {
         enable = true;
         package = pkgs.caddy.withPlugins {
@@ -27,7 +31,7 @@
                 "github.com/caddy-dns/cloudflare@v0.2.4-0.20260323191214-a8737d095ad5"
                 "github.com/WeidiDeng/caddy-cloudflare-ip@v0.0.0-20231130002422-f53b62aa13cb"
             ];
-            hash = "sha256-Xr4KZ9t/jDU68zyyvCGAdvEjkPDU874zhnNBdj2czYc=";
+            hash = "sha256-66pD7RAsA4TiaiXGXAsExQRBwpd/jhAfwAfnZQke0mE=";
         };
 
         configFile = caddyfile;

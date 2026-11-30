@@ -10,6 +10,14 @@ let
     pkgs' = inputs.${plusInstance.flakeInput}.packages.${system};
     # Newer plus-backend renders in-process (plusrenderer) and no longer ships render-service.
     hasRenderService = pkgs' ? render-service;
+    # plus-backend's cleanCargoSource drops the test fixtures it embeds with include_bytes!, so build from
+    # the unfiltered source. Staging only, as prod's release builds fine.
+    # ponytail: remove once plus-backend keeps testdata in its own source filter
+    plus =
+        if plusInstance.flakeInput == "plus-staging" then
+            pkgs'.default.overrideAttrs { src = inputs.plus-staging; }
+        else
+            pkgs'.default;
 in
 {
     systemd.services.plus = {
@@ -63,7 +71,7 @@ in
             Restart = "on-failure";
             RestartSec = "5s";
 
-            ExecStart = "${lib.getExe pkgs'.default} serve";
+            ExecStart = "${lib.getExe plus} serve";
         };
     };
 
