@@ -1,5 +1,6 @@
 {
     imports = [
+        ./certificates.nix
         ./plus.nix
         ./plus-website.nix
     ];

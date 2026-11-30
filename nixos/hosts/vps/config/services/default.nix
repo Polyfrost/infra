@@ -3,6 +3,7 @@
         ./ips.nix
 
         ./backend
+        ./certificates.nix
         ./caddy
         ./hydra
         ./monitoring
