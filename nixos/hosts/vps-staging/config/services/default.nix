@@ -1,17 +1,16 @@
 {
     imports = [
         ./certificates.nix
+        ./nginx.nix
         ./plus.nix
         ./plus-website.nix
     ];
-
-    custom.services.caddy.caddyfile = ./caddy/Caddyfile;
 
     custom.nixos-containers.networking = {
         ipAllocations = [
             # All new allocations should go to the end.
             # If any indexes change, the container IPs will also change.
-            "caddy"
+            "nginx"
             "postgres"
             "plus-staging"
             "plus-website-staging"

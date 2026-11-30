@@ -1,5 +1,6 @@
 {
     ips,
+    customUtils,
     hostConfig,
     lib,
     inputs,
@@ -65,25 +66,35 @@
             };
 
             sources = {
-                intake_caddy_net = {
+                intake_nginx_net = {
                     type = "socket";
-                    mode = "tcp";
+                    mode = "udp";
                     address = "[::]:9000";
-                    permit_origin = [
-                        "${ips.v4.containers.caddy}/32"
-                        "${ips.v6.containers.caddy}/128"
-                    ];
-
-                    decoding.codec = "json";
-                    framing.method = "newline_delimited";
+                    decoding.codec = "bytes";
                 };
             };
 
             transforms = {
-                # Process all caddy access logs
+                # UDP sources don't support permit_origin
+                filter_nginx_origin = {
+                    type = "filter";
+                    inputs = [ "intake_nginx_net" ];
+                    condition = ''%socket.host == "${customUtils.ipv6.compressAddr ips.v6.containers.nginx}"'';
+                };
+
+                # Unwrap the JSON from nginx's syslog messages
+                parse_nginx_syslog = {
+                    type = "remap";
+                    inputs = [ "filter_nginx_origin" ];
+                    drop_on_error = true;
+
+                    file = ./transforms/parse_nginx_syslog.vrl;
+                };
+
+                # Process all nginx access logs
                 process_caddy_access = {
                     type = "remap";
-                    inputs = [ "intake_caddy_net" ];
+                    inputs = [ "parse_nginx_syslog" ];
 
                     file = ./transforms/process_caddy_access.vrl;
                 };

@@ -3,7 +3,7 @@
         ipAllocations = [
             # All new allocations should go to the end.
             # If any indexes change, the container IPs will also change.
-            "caddy"
+            "nginx"
             "postgres"
             "reposilite"
             "backend-legacy"

@@ -1,0 +1,186 @@
+{
+    custom.services.nginx.config =
+        {
+            lib,
+            ips,
+            inputs,
+            system,
+            errorLocation,
+            useCertificate,
+            ...
+        }:
+        let
+            # `logger` ends up in the access logs, to tell the virtual hosts apart
+            mkHost =
+                cert: logger: locations:
+                useCertificate cert
+                // {
+                    forceSSL = true;
+                    extraConfig = ''
+                        set $access_logger http.log.access.${logger};
+                        set $polyfrost_handler "";
+                    '';
+                    locations = errorLocation // locations;
+                };
+            org = mkHost "polyfrost.org";
+            cc = mkHost "polyfrost.cc";
+
+            proxy = upstream: { proxyPass = "http://${upstream}"; };
+            redesign = proxy "website-redesign" // {
+                extraConfig = "set $polyfrost_handler website-redesign;";
+            };
+
+            # Many API services are run on the same domain, so handle them individually
+            api = {
+                # Block external metrics requests for a little extra security
+                "~* ^/ursa/_meta/metrics/?$".extraConfig = ''
+                    set $polyfrost_handler ursa-minor;
+                    add_header X-Robots-Tag noindex always;
+                    default_type text/plain;
+                    return 401 "Unauthorized";
+                '';
+                # Handle ursa requests based on mod user agent
+                "/ursa/".extraConfig = ''
+                    set $polyfrost_handler ursa-minor;
+                    add_header X-Robots-Tag noindex always;
+                    default_type text/plain;
+
+                    # Give a generic 404 to requests that don't looks like allowed mods
+                    if ($ursa_upstream = "") {
+                        return 404 "Not Found";
+                    }
+
+                    rewrite ^/ursa(/.*)$ $1 break;
+                    proxy_pass http://$ursa_upstream;
+                '';
+                # Proxy everything else to the new backend
+                "/" = proxy "backend" // {
+                    extraConfig = ''
+                        set $polyfrost_handler backend;
+                        add_header X-Robots-Tag noindex always;
+                        proxy_http_version 2;
+                    '';
+                };
+            };
+
+            # max_fails: keep trying upstreams even if they just failed. Names resolve to both the IPv4 and
+            # IPv6 address, between which connections are balanced
+            mkUpstream = server: {
+                servers.${server}.max_fails = 0;
+                extraConfig = "keepalive 64;";
+            };
+        in
+        {
+            services.nginx = {
+                commonHttpConfig = ''
+                    map $http_user_agent $ursa_upstream {
+                        default "";
+                        "~^Hytils-Reborn/" ursa-minor-hytils;
+                        "~^Dsm/" ursa-minor-dsm;
+                        "~^Partly-Sane-Skies/" ursa-minor-pss;
+                    }
+
+                    # Send all access logs over the bridge to vector for processing
+                    log_format access_json escape=json '{"msg":"handled request","logger":"$access_logger","ts":$msec,'
+                        '"duration":$request_time,"status":$status,"size":$body_bytes_sent,"bytes_read":$request_length,'
+                        '"polyfrost_handler":"$polyfrost_handler","request":{"client_ip":"$remote_addr",'
+                        '"remote_ip":"$realip_remote_addr","host":"$host","method":"$request_method",'
+                        '"proto":"$server_protocol","uri":"$request_uri","headers":{"User-Agent":["$http_user_agent"],'
+                        '"Referer":["$http_referer"],"Cf-Ipcountry":["$http_cf_ipcountry"]}}}';
+                    access_log syslog:server=[${ips.v6.containers.vector}]:9000,tag=nginx,nohostname access_json;
+                '';
+
+                upstreams =
+                    lib.genAttrs [
+                        "plus"
+                        "backend"
+                        "website"
+                        "website-redesign"
+                        "plus-website"
+                        "reposilite"
+                        "monitoring"
+                        "ursa-minor-hytils"
+                        "ursa-minor-dsm"
+                        "ursa-minor-pss"
+                    ] (name: mkUpstream "${name}.containers:8080")
+                    // {
+                        hydra = mkUpstream "host.containers:3000";
+                    };
+
+                virtualHosts = {
+                    # Handle the old polyfrost.cc domain
+                    "polyfrost.cc" = cc "index-cc" { "/".return = "301 https://polyfrost.org$request_uri"; };
+                    # Respond to API requests directly to prevent issues with clients not following redirects
+                    "api.polyfrost.cc" = cc "wildcard-cc" api;
+                    # Redirect everything else to the .org equivalent
+                    "~^(?<sub>[^.]+)\\.polyfrost\\.cc$" = cc "wildcard-cc" {
+                        "/".return = "301 https://$sub.polyfrost.org$request_uri";
+                    };
+
+                    # Handle the canonical polyfrost.org domain
+                    "polyfrost.org" =
+                        org "index" (
+                            {
+                                "= /ads.txt".alias = "${../../../../../modules/services/nginx/ads.txt}";
+
+                                # Both builds ship these, so the main site keeps them (see also the exact paths below)
+                                "~ ^/android-chrome-[^/]*\\.png$" = proxy "website" // {
+                                    priority = 1000;
+                                };
+                                # Anchored to a single path segment so it can't shadow the main site's /media/**.png
+                                "~ ^/[^/]+\\.(png|webp|webmanifest)$" = redesign // {
+                                    priority = 1100;
+                                };
+
+                                "/" = proxy "website";
+                            }
+                            // lib.genAttrs [
+                                "= /favicon.ico"
+                                "= /favicon.svg"
+                                "= /apple-touch-icon.png"
+                                "= /site.webmanifest"
+                                "= /safari-pinned-tab.svg"
+                                "= /robots.txt"
+                            ] (_: proxy "website")
+                            // lib.genAttrs [
+                                "= /projects/oneclient"
+                                "= /projects/oneclient/"
+                                "= /projects/oneclient/prism"
+                                "= /projects/oneclient/prism/"
+                                "^~ /assets/"
+                                "^~ /_serverFn/"
+                                "^~ /reviewers/"
+                            ] (_: redesign)
+                        )
+                        // {
+                            serverAliases = [ "www.polyfrost.org" ];
+                        };
+
+                    "api.polyfrost.org" = org "wildcard" api;
+                    "grafana.polyfrost.org" = org "wildcard" { "/" = proxy "monitoring"; };
+                    "repo.polyfrost.org" = org "wildcard" {
+                        "/" = proxy "reposilite" // {
+                            extraConfig = ''
+                                gzip off;
+                                add_header Cache-Control "no-transform" always;
+                            '';
+                        };
+                    };
+                    "plus.polyfrost.org" = org "wildcard" {
+                        "/" = proxy "plus" // {
+                            # Don't cut off idle websockets
+                            extraConfig = "proxy_read_timeout 1d; proxy_send_timeout 1d;";
+                        };
+                    };
+                    "plus-admin.polyfrost.org" = org "wildcard" {
+                        "/".root = "${inputs.plus-admin-dashboard.packages.${system}.default}/share";
+                    };
+                    "store.polyfrost.org" = org "wildcard" { "/" = proxy "plus-website"; };
+                    "hydra.polyfrost.org" = org "wildcard" { "/" = proxy "hydra"; };
+
+                    # Handle all unmatched requests as a 404
+                    "*.polyfrost.org" = org "wildcard" { "/".return = "404"; };
+                };
+            };
+        };
+}

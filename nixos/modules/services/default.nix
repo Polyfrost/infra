@@ -1,7 +1,7 @@
 {
     imports = [
         ./certificates.nix
-        ./caddy
+        ./nginx
         ./plus
         ./plus-website
         ./postgres

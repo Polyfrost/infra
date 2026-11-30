@@ -6,7 +6,7 @@ let
             serviceName = "polyfrost-website";
         };
 
-        # Only serves /projects/oneclient{,/prism}, routed by caddy
+        # Only serves /projects/oneclient{,/prism}, routed by nginx
         "website-redesign" = {
             flakeInput = "website-redesign";
             serviceName = "polyfrost-website-redesign";

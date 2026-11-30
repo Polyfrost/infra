@@ -1,0 +1,6 @@
+# nginx sends RFC 3164 syslog messages, i.e. `<190>Nov 30 12:00:00 nginx: {...}`
+. = parse_json!(parse_regex!(string!(.), r'(?s)(?P<json>\{.*)').json)
+
+# nginx logs seconds
+.ts = to_int(float!(.ts) * 1000.0)
+.duration = float!(.duration) * 1000.0

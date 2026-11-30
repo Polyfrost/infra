@@ -85,10 +85,10 @@
                 shellAliases = {
                     q = "systemctl poweroff";
                     # Wrapper around xh to disable TLS validation and override polyfrost.{org,cc} DNS
-                    # to go straight to the local caddy
+                    # to go straight to the local nginx
                     ht =
                         let
-                            caddyIp = config.custom.nixos-containers.networking.addresses.v6.containers.caddy;
+                            nginxIp = config.custom.nixos-containers.networking.addresses.v6.containers.nginx;
                             subdomains = [
                                 "www"
                                 "api"
@@ -99,13 +99,13 @@
                             resolveArgs =
                                 (lib.flatten (
                                     builtins.map (subdomain: [
-                                        "--resolve '${subdomain}.polyfrost.org:[${caddyIp}]'"
-                                        "--resolve '${subdomain}.polyfrost.cc:[${caddyIp}]'"
+                                        "--resolve '${subdomain}.polyfrost.org:[${nginxIp}]'"
+                                        "--resolve '${subdomain}.polyfrost.cc:[${nginxIp}]'"
                                     ]) subdomains
                                 ))
                                 ++ [
-                                    "--resolve 'polyfrost.org:[${caddyIp}]'"
-                                    "--resolve 'polyfrost.cc:[${caddyIp}]'"
+                                    "--resolve 'polyfrost.org:[${nginxIp}]'"
+                                    "--resolve 'polyfrost.cc:[${nginxIp}]'"
                                 ];
                         in
                         "xhs --verify no ${builtins.concatStringsSep " " resolveArgs}";
@@ -134,6 +134,9 @@
                 ];
                 custom.advertiseTags = lib.mkForce [ "test-server" ];
             };
+
+            # Override the ACME url to avoid ratelimits
+            security.acme.defaults.server = lib.mkForce "https://acme-staging-v02.api.letsencrypt.org/directory";
 
             # Be a bit more verbose on the firewall logging
             networking.firewall = {
@@ -181,10 +184,6 @@
                 lib.mkMerge [
                     (builtins.mapAttrs (_: _: { privateUsers = lib.mkForce "identity"; }) outerConfig.containers)
                     {
-                        # Override the reverse proxy ACME url to avoid ratelimits
-                        caddy.config.systemd.services.caddy.environment.ACME_DIRECTORY =
-                            lib.mkForce "https://acme-staging-v02.api.letsencrypt.org/directory";
-
                         # Disable domain validation in testing, so you don't have to do DNS hacks
                         monitoring.config.services.grafana.settings.server.enforce_domain = lib.mkForce false;
 

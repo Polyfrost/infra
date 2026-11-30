@@ -9,11 +9,8 @@
         firewall = {
             enable = true;
             allowedTCPPorts = [
-                80 # Caddy HTTP/1-2
-                443 # Caddy HTTPS/1-2
-            ];
-            allowedUDPPorts = [
-                443 # Caddy HTTP/3
+                80 # nginx HTTP
+                443 # nginx HTTPS
             ];
         };
         nftables = {

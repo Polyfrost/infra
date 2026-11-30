@@ -4,9 +4,9 @@
 
         ./backend
         ./certificates.nix
-        ./caddy
         ./hydra
         ./monitoring
+        ./nginx
         ./plus.nix
         ./plus-website.nix
         ./polyhelper
