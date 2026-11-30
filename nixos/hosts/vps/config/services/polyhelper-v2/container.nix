@@ -34,8 +34,10 @@ in
                     ${lib.getExe pkgs.jq} -s '.[0] * .[1]' "$base" /run/host/credentials/polyhelper-v2.config.json > "$cfg.tmp"
                     mv "$cfg.tmp" "$cfg"
                 ''}"
-                # Files placed by hand (or above) are owned by root, so hand everything to the service's user
-                "+${lib.getExe' pkgs.coreutils "chown"} -R --reference=%S/polyhelper-v2 %S/polyhelper-v2"
+                # Files placed by hand (or above) are owned by root, so hand everything to the service's user.
+                # With DynamicUser, %S/polyhelper-v2 is a symlink to %S/private/polyhelper-v2, which chown -R
+                # won't enter, so target the real dir. Its symlinks into the store are left alone (-R implies -P)
+                "+${lib.getExe' pkgs.coreutils "chown"} -R --reference=%S/polyhelper-v2 %S/private/polyhelper-v2"
             ];
 
             # Also covers the bot exiting with 1 after migrating its config, which it expects to restart it

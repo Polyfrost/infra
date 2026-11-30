@@ -26,18 +26,23 @@
     sops.templates."polyhelper-v2/config.json".content = builtins.toJSON {
         discord = {
             token = config.sops.placeholder."polyhelper-v2/discord_token";
-            serverId = throw "polyhelper-v2: set discord.serverId";
+            serverId = "822066990423605249";
             roles = {
-                polyfrostTeam = throw "polyhelper-v2: set discord.roles.polyfrostTeam";
-                moderator = throw "polyhelper-v2: set discord.roles.moderator";
-                support = throw "polyhelper-v2: set discord.roles.support";
-                superContributor = throw "polyhelper-v2: set discord.roles.superContributor";
-                devAccess = throw "polyhelper-v2: set discord.roles.devAccess";
-                testerPing = throw "polyhelper-v2: set discord.roles.testerPing";
+                polyfrostTeam = "982578079673245726";
+                moderator = "822070886223052841";
+                support = "997376364460114001";
+                superContributor = "698623223872356413";
+                devAccess = "1388282908443148378";
+                testerPing = "1569917434238861332";
             };
-            # The other channels (errorLog, ticketLogs, botLogs, sparkAnalysis) are created by the bot
-            # when unset. Only set them here to pin existing ones, as anything set here can't be overwritten.
-            channels.testersChat = throw "polyhelper-v2: set discord.channels.testersChat";
+            # Pinned to the existing channels. Anything set here can't be overwritten by the bot.
+            channels = {
+                errorLog = "1562714687861432381";
+                ticketLogs = "1570299816083329157";
+                botLogs = "1225178336532369598";
+                sparkAnalysis = "1564271932814401556";
+                testersChat = "1262485089615351829";
+            };
         };
         sparkAnalysis = {
             enabled = true;
