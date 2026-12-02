@@ -89,7 +89,7 @@
                     }
 
                     # New websockets across all clients (the key is constant)
-                    limit_req_zone $server_name zone=plus_websocket:1m rate=30r/s;
+                    limit_req_zone $server_name zone=plus_websocket:1m rate=80r/s;
 
                     # Send all access logs over the bridge to vector for processing
                     log_format access_json escape=json '{"msg":"handled request","logger":"$access_logger","ts":$msec,'
