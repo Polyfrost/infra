@@ -35,7 +35,7 @@
                         extraConfig = "proxy_read_timeout 1d; proxy_send_timeout 1d;";
                     };
                     "plus-admin-staging.polyfrost.org" = mkHost {
-                        root = "${inputs.plus-admin-dashboard.packages.${system}.default}/share";
+                        root = "${inputs.plus-admin-dashboard-staging.packages.${system}.default}/share";
                     };
                     "store-staging.polyfrost.org" = mkHost {
                         proxyPass = "http://plus-website-staging.containers:8080";

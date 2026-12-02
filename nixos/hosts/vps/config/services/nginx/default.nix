@@ -30,6 +30,14 @@
                 extraConfig = "set $polyfrost_handler website-redesign;";
             };
 
+            plus = proxy "plus" // {
+                # Don't cut off idle websockets
+                extraConfig = ''
+                    proxy_read_timeout 1d;
+                    proxy_send_timeout 1d;
+                '';
+            };
+
             # Many API services are run on the same domain, so handle them individually
             api = {
                 # Block external metrics requests for a little extra security
@@ -79,6 +87,9 @@
                         "~^Dsm/" ursa-minor-dsm;
                         "~^Partly-Sane-Skies/" ursa-minor-pss;
                     }
+
+                    # New websockets across all clients (the key is constant)
+                    limit_req_zone $server_name zone=plus_websocket:1m rate=30r/s;
 
                     # Send all access logs over the bridge to vector for processing
                     log_format access_json escape=json '{"msg":"handled request","logger":"$access_logger","ts":$msec,'
@@ -167,9 +178,14 @@
                         };
                     };
                     "plus.polyfrost.org" = org "wildcard" {
-                        "/" = proxy "plus" // {
-                            # Don't cut off idle websockets
-                            extraConfig = "proxy_read_timeout 1d; proxy_send_timeout 1d;";
+                        "/" = plus;
+                        # Refusing with a 503 before the upgrade makes clients back off, so a mass reconnect
+                        # can't overload plus
+                        "= /websocket" = plus // {
+                            extraConfig = plus.extraConfig + ''
+                                limit_req zone=plus_websocket burst=30 nodelay;
+                                limit_req_log_level info;
+                            '';
                         };
                     };
                     "plus-admin.polyfrost.org" = org "wildcard" {
