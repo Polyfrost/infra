@@ -18,6 +18,7 @@
                 DISCORD_REDIRECT_URI = "https://plus.polyfrost.org/account/links/discord/callback";
                 DASHBOARD_ORIGINS = "https://plus-admin.polyfrost.org";
                 RUST_LOG = "info,sqlx=warn";
+                MALLOC_CONF = "prof:true,prof_active:true,lg_prof_sample:19";
             };
         };
     };
