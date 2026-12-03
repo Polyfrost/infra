@@ -6,6 +6,7 @@
 
             environment = {
                 S3_BUCKET_NAME = "plus";
+				ONECLIENT_SYNC_BUCKET = "plus-user-data";
                 CORS_ORIGINS = builtins.concatStringsSep "," [
                     "https://plus-admin.polyfrost.org"
                     "http://localhost:3000"
