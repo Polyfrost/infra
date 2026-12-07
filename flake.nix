@@ -82,7 +82,7 @@
             };
         };
         plus-website = {
-            url = "github:Polyfrost/plus-website/v1.3.0";
+            url = "github:Polyfrost/plus-website/v1.3.1";
             inputs = {
                 nixpkgs.follows = "nixpkgs";
                 flake-utils.follows = "flake-utils";
@@ -95,7 +95,7 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard/v2.2.0";
+        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard/v2.2.1";
         plus-admin-dashboard-staging.url = "github:Polyfrost/plus-admin-dashboard";
         polyhelper = {
             url = "github:Polyfrost/PolyHelperV2";
