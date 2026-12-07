@@ -5,7 +5,8 @@
 # upstream config.example.json on the first start), so they always win while anything not set here,
 # like the configVersion and auto-created channels, is kept from the bot's own copy.
 #
-# Requires the sops secrets polyhelper-v2/{discord_token,anthropic_api_key,github_token}.
+# Requires the sops secrets polyhelper-v2/{discord_token,anthropic_api_key,github_token,bridge_token,client_secret}.
+# The staff website is served at support.polyfrost.org through nginx.
 { config, ... }:
 {
     custom.nixos-containers.containers.polyhelper-v2 = {
@@ -20,6 +21,8 @@
         "polyhelper-v2/discord_token" = { };
         "polyhelper-v2/anthropic_api_key" = { };
         "polyhelper-v2/github_token" = { };
+        "polyhelper-v2/bridge_token" = { };
+        "polyhelper-v2/client_secret" = { };
     };
 
     # See docs/config.schema.json upstream for all options
@@ -48,6 +51,28 @@
             enabled = true;
             anthropicApiKey = config.sops.placeholder."polyhelper-v2/anthropic_api_key";
             githubToken = config.sops.placeholder."polyhelper-v2/github_token";
+        };
+        modmail = {
+            enabled = true;
+            guildId = "1002229552921202759";
+            channelId = "1579521396780966030";
+            pingRoleId = null;
+            maxUploadMB = 10;
+            attachmentsLocation = "./data/modmail";
+            attachmentsMaxMB = 5000;
+            polyplus = {
+                enabled = false;
+                apiUrl = "https://plus.polyfrost.org";
+                bridgeToken = config.sops.placeholder."polyhelper-v2/bridge_token";
+            };
+        };
+        web = {
+            enabled = true;
+            # Proxied by nginx from support.polyfrost.org
+            port = 8080;
+            publicUrl = "https://support.polyfrost.org";
+            maxUploadMB = 100;
+            clientSecret = config.sops.placeholder."polyhelper-v2/client_secret";
         };
     };
 

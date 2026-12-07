@@ -113,6 +113,7 @@
                         "ursa-minor-hytils"
                         "ursa-minor-dsm"
                         "ursa-minor-pss"
+                        "polyhelper-v2"
                     ] (name: mkUpstream "${name}.containers:8080")
                     // {
                         hydra = mkUpstream "host.containers:3000";
@@ -192,6 +193,12 @@
                         "/".root = "${inputs.plus-admin-dashboard.packages.${system}.default}/share";
                     };
                     "store.polyfrost.org" = org "wildcard" { "/" = proxy "plus-website"; };
+                    "support.polyfrost.org" = org "wildcard" {
+                        # Matches web.maxUploadMB in ../polyhelper-v2
+                        "/" = proxy "polyhelper-v2" // {
+                            extraConfig = "client_max_body_size 100m;";
+                        };
+                    };
                     "hydra.polyfrost.org" = org "wildcard" { "/" = proxy "hydra"; };
 
                     # Handle all unmatched requests as a 404
