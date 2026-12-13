@@ -56,10 +56,10 @@
             enabled = true;
             guildId = "1002229552921202759";
             channelId = "1579521396780966030";
-            pingRoleId = null;
+            pingRoleId = "1579526495611650100";
             maxUploadMB = 10;
             attachmentsLocation = "./data/modmail";
-            attachmentsMaxMB = 5000;
+            attachmentsMaxMB = 500;
             polyplus = {
                 enabled = false;
                 apiUrl = "https://plus.polyfrost.org";
