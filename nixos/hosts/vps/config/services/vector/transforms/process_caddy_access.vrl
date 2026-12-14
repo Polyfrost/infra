@@ -9,7 +9,7 @@
 # Parse the user agent of the request
 ua, err = string(.request.headers."User-Agent"[0])
 if err == null {
-    parsed = parse_user_agent(ua, mode: "enriched")
+    parsed = parse_user_agent(ua, mode: "fast")
 
     ._vector.user_agent = {
         "browser": parsed.browser.family,
