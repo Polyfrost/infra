@@ -3,7 +3,6 @@
 {
     custom.services.modmail.instances."modmail-staging".environment = {
         PLUS_API_URL = "https://plus-staging.polyfrost.org";
-        # TODO: the test server's ID
-        GUILD_ID = "";
+        GUILD_ID = "1002229552921202759";
     };
 }
