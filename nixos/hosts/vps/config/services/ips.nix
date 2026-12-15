@@ -23,6 +23,7 @@
             "website-redesign"
             "polyhelper-v2"
             "modmail"
+            "support-agent"
         ];
 
         v4.cidr = "172.25.0.0/24";

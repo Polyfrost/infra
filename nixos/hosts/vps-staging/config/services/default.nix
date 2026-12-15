@@ -5,6 +5,7 @@
         ./nginx.nix
         ./plus.nix
         ./plus-website.nix
+        ./support-agent.nix
     ];
 
     custom.nixos-containers.networking = {
@@ -16,6 +17,7 @@
             "plus-staging"
             "plus-website-staging"
             "modmail-staging"
+            "support-agent-staging"
         ];
 
         # Must not overlap with the vps' subnets, as both are advertised to the tailnet

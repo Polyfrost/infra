@@ -14,6 +14,7 @@
         ./polyhelper-v2
         ./postgres
         ./reposilite
+        ./support-agent.nix
         ./ursa
         ./vector
         ./website

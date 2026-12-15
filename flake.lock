@@ -916,6 +916,7 @@
         "plus-website-staging": "plus-website-staging",
         "polyhelper": "polyhelper",
         "sops-nix": "sops-nix",
+        "support-agent": "support-agent",
         "treefmt-nix": "treefmt-nix_6",
         "ursa-minor": "ursa-minor",
         "website": "website",
@@ -1057,6 +1058,22 @@
         "owner": "nixos",
         "ref": "release-26.11",
         "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "support-agent": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797359013,
+        "narHash": "sha256-skR4t2r5EvpRPIOeNP800Wm+Htt1AOQfYj4gWtu0ql8=",
+        "owner": "Polyfrost",
+        "repo": "support-agent",
+        "rev": "794bba26c8adf429c7f46ae771461236a5576d19",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Polyfrost",
+        "repo": "support-agent",
         "type": "github"
       }
     },

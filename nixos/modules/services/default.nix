@@ -6,5 +6,6 @@
         ./plus
         ./plus-website
         ./postgres
+        ./support-agent
     ];
 }

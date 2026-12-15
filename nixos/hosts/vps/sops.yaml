@@ -116,6 +116,9 @@ modmail-staging:
         token_2: ENC[AES256_GCM,data:1Fp4amrQmU+6YKOi19W3TGFy9VAEqAGwRcj2n12p35TzisqZ6gJO9/pLb9kcW+csVdHztGPXAVN4yBz3xVTNtLbB+k0y6EiZ,iv:Lihow8vA2YUewmpWGYFITCybC/6NPkh1JGEf4jhs8+w=,tag:o9dCCVpWN9iVUrL59kuT0w==,type:str]
         token_3: ENC[AES256_GCM,data:wEcHgx2CHLXHLgzSeM9RKfJ1/s3xxH1h7LDKYBJUsqCUowpl/4G9zdM04m7TX1mZlYOPdJlvwvrDCKxZMssVp75r1ZMZUYHa,iv:fb97umytZ8N4LVwsGyJLIR0hlTlaJBTWWDsSnt+vuNU=,tag:Kc1etC2brsNvDHIO4bEZQw==,type:str]
     plus_api_token: ENC[AES256_GCM,data:hkm0tAShxecDHdzIJFEhxmlvvxlEU0agTAcy0C3vJcth5zgsmfE5tuftew==,iv:eljvgfqCakHjkuTJa6xtERX/Vbz4c04QHiYAg0TLhcY=,tag:1z51tGlhZTX89PlmbjwLvg==,type:str]
+support-agent-staging:
+    token: ENC[AES256_GCM,data:wuRMHXAtJwYXn7+2JYITrcX0Wjjzgwkl4NYrHsrPKr0GwXBiF0CBU59Reg==,iv:wejY8DHcvCZaPjEMpO5LGpQzn4Qm7od8NnYW9DXHzfs=,tag:1/fO31BOG0je++G/fGTMmA==,type:str]
+    anthropic_keys: ENC[AES256_GCM,data:Nv6h56gqgln4uq9SL8CaiAJ93A3KPwtozFJeGwTiDt+8MGDf98NFjqqOjbE/WTKRq6biH2OxK2ov6fKzAqIuJ4a7FXUSsAK2SsxLTVWUBfUrKuxcvKpv4AWF2f5xiYJASl1hMooySU4d1OjURv3XcVE5LVRo+CyS7ItT8qBf4ywHhd7BfZ+kplvkQLNVoTbQSkhVCy66TUaSWP8vIWKsfONnw993p9Wezhfuc/vkx8gvw95yXtUEeujfmKuU0CG30fKsGugkCGJfCpu7wGqUheeIDHOYTFloEUsvTSroisdx,iv:S0H5+wyAelv/XqtQdxXv/lnO+4Av4o+h18FzdaLdoPQ=,tag:DWmmHV03Y6XWmuPqXpUKRQ==,type:str]
 sops:
     age:
         - enc: |
@@ -145,8 +148,8 @@ sops:
             Wmf9jaBQdgm/dLcghyB7mp4gpPvd/d9A7IYRWrH0rY2Cp/Ng2u/GvA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1v3rwucwe2luzsp2uv834gt9tktf95qcvw78fsg6t2k2fq07z8eas83rz5l
-    lastmodified: "2026-12-15T20:41:00Z"
-    mac: ENC[AES256_GCM,data:AnFLw+scCxGii171BBqE9s+QE25FQSxJP58fkrppoUS3fqRuRrGu5XkoR+SHKMuqgnTbIzKljsrfwy0Rz71cVxRqXga07Dmhau1rPrXCDIASPlSgRWuSnMaEdJHDiKKlSVCifjoJlbWpBwQK05aCwG1iYgzG7zADwAJ9xbgrJp4=,iv:HzzoQW9TXeD/6nTq6iFwzxNZRLP25Ez9k88ObUCwxak=,tag:Ct8b6+s4HfYfvneAd9KFOg==,type:str]
+    lastmodified: "2026-12-15T22:35:54Z"
+    mac: ENC[AES256_GCM,data:8KEMkf5CWAGm1Ski6dF+K5kTsmJDLCCgTbr6tDrJipY/YbPSKQdJCAxm2L5bZNIj3FIgZjbp7ZC+nsLNHBYfr4noFTS/wmqFi7gj5H1L5f1WCVvR5ffEX11ipatSgunuu+n4qmRpqYo6bFPOTUAsMOXjTuyDa6hi7+l6tOqzBcM=,iv:iIBwV4Rc3iBBfKJQYzjlBXXJZ0+O9uR06YJyWrvR5eY=,tag:CZCuZ5k0It1q1UdtCBrWdg==,type:str]
     pgp:
         - created_at: "2026-07-08T04:10:08Z"
           enc: |-
