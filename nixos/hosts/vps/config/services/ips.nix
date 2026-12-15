@@ -22,6 +22,7 @@
             "plus-website-staging" # moved to vps-staging
             "website-redesign"
             "polyhelper-v2"
+            "modmail"
         ];
 
         v4.cidr = "172.25.0.0/24";

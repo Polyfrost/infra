@@ -5,6 +5,7 @@
         ./backend
         ./certificates.nix
         ./hydra
+        ./modmail.nix
         ./monitoring
         ./nginx
         ./plus.nix

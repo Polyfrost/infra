@@ -90,6 +90,21 @@
     },
     "crane_2": {
       "locked": {
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_3": {
+      "locked": {
         "lastModified": 1785782307,
         "narHash": "sha256-MPaRdVkf6zZP5fCPxYCi8Dr4pZzgmXzg8T9nVEbp3Mw=",
         "owner": "ipetkov",
@@ -103,7 +118,7 @@
         "type": "github"
       }
     },
-    "crane_3": {
+    "crane_4": {
       "locked": {
         "lastModified": 1785782307,
         "narHash": "sha256-MPaRdVkf6zZP5fCPxYCi8Dr4pZzgmXzg8T9nVEbp3Mw=",
@@ -296,6 +311,31 @@
       "original": {
         "owner": "numtide",
         "repo": "hwinfo",
+        "type": "github"
+      }
+    },
+    "modmail": {
+      "inputs": {
+        "crane": "crane_2",
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1797358999,
+        "narHash": "sha256-rQXYXfoRInEWl4wmE0EgqgK5QReqHY51j1LIvP9gWEE=",
+        "owner": "Polyfrost",
+        "repo": "modmail",
+        "rev": "d151445a1d064ba87d71644cdbea52e3dbb1911c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Polyfrost",
+        "repo": "modmail",
         "type": "github"
       }
     },
@@ -650,10 +690,10 @@
     },
     "plus": {
       "inputs": {
-        "crane": "crane_2",
+        "crane": "crane_3",
         "flake-utils": "flake-utils_3",
         "nixpkgs": "nixpkgs_3",
-        "rust-overlay": "rust-overlay_2",
+        "rust-overlay": "rust-overlay_3",
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
@@ -712,10 +752,10 @@
     },
     "plus-staging": {
       "inputs": {
-        "crane": "crane_3",
+        "crane": "crane_4",
         "flake-utils": "flake-utils_6",
         "nixpkgs": "nixpkgs_6",
-        "rust-overlay": "rust-overlay_3",
+        "rust-overlay": "rust-overlay_4",
         "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
@@ -859,6 +899,7 @@
         "colmena": "colmena",
         "disko": "disko",
         "flake-utils": "flake-utils",
+        "modmail": "modmail",
         "nix-index-database": "nix-index-database",
         "nixos-anywhere": "nixos-anywhere",
         "nixos-facter": "nixos-facter",
@@ -905,6 +946,27 @@
     "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
+          "modmail",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797267994,
+        "narHash": "sha256-pE17kWMafXLEPPWqnKJI7JBbLxuxdnA8SSkUrhmpEcs=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "4740c1e9f7ac4f135d7944780e1e891f5605a9cd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_3": {
+      "inputs": {
+        "nixpkgs": [
           "plus",
           "nixpkgs"
         ]
@@ -923,7 +985,7 @@
         "type": "github"
       }
     },
-    "rust-overlay_3": {
+    "rust-overlay_4": {
       "inputs": {
         "nixpkgs": [
           "plus-staging",
@@ -944,7 +1006,7 @@
         "type": "github"
       }
     },
-    "rust-overlay_4": {
+    "rust-overlay_5": {
       "inputs": {
         "nixpkgs": "nixpkgs_8"
       },
@@ -1234,7 +1296,7 @@
           "flake-utils"
         ],
         "nixpkgs": "nixpkgs_7",
-        "rust-overlay": "rust-overlay_4"
+        "rust-overlay": "rust-overlay_5"
       },
       "locked": {
         "lastModified": 1755479166,

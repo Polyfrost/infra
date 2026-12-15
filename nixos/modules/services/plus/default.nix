@@ -16,6 +16,12 @@ let
         EOS_TRUSTED_CLIENT_ID = "eos/trusted_client_id";
         EOS_TRUSTED_CLIENT_SECRET = "eos/trusted_client_secret";
         EOS_DEPLOYMENT_ID = "eos/deployment_id";
+        GITHUB_APP_PRIVATE_KEY = "github/app_private_key";
+        GITHUB_WEBHOOK_SECRET = "github/webhook_secret";
+        MESSAGE_ENCRYPTION_KEYS = "support/message_encryption_keys";
+        SUPPORT_ANTHROPIC_KEYS = "support/anthropic_keys";
+        SUPPORT_ANTHROPIC_ADMIN_KEYS = "support/anthropic_admin_keys";
+        SUPPORT_VAPID_PRIVATE_KEY = "support/vapid_private_key";
     };
 in
 {

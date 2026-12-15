@@ -1,6 +1,7 @@
 {
     imports = [
         ./certificates.nix
+        ./modmail.nix
         ./nginx.nix
         ./plus.nix
         ./plus-website.nix
@@ -14,6 +15,7 @@
             "postgres"
             "plus-staging"
             "plus-website-staging"
+            "modmail-staging"
         ];
 
         # Must not overlap with the vps' subnets, as both are advertised to the tailnet

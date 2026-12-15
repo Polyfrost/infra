@@ -104,6 +104,13 @@
                 flake-utils.follows = "flake-utils";
             };
         };
+        modmail = {
+            url = "github:Polyfrost/modmail";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                flake-utils.follows = "flake-utils";
+            };
+        };
     };
 
     outputs =
