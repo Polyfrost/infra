@@ -115,7 +115,7 @@ modmail-staging:
         token_1: ENC[AES256_GCM,data:Km7G49HlQBjIF7lSAtPju9kUp+Umu5EDPZFH8CK/UcaKAn+taTqgUS+xANejc2KCGypkMfXmqXD94EvmVTIQ06gydVbTm4Si,iv:VTLVcrKw7nvIaSeXYNnOVj/5x95nDcwM2YKRyQ49/5U=,tag:tj9KnOwz1dh9zA+RHMtkYw==,type:str]
         token_2: ENC[AES256_GCM,data:1Fp4amrQmU+6YKOi19W3TGFy9VAEqAGwRcj2n12p35TzisqZ6gJO9/pLb9kcW+csVdHztGPXAVN4yBz3xVTNtLbB+k0y6EiZ,iv:Lihow8vA2YUewmpWGYFITCybC/6NPkh1JGEf4jhs8+w=,tag:o9dCCVpWN9iVUrL59kuT0w==,type:str]
         token_3: ENC[AES256_GCM,data:wEcHgx2CHLXHLgzSeM9RKfJ1/s3xxH1h7LDKYBJUsqCUowpl/4G9zdM04m7TX1mZlYOPdJlvwvrDCKxZMssVp75r1ZMZUYHa,iv:fb97umytZ8N4LVwsGyJLIR0hlTlaJBTWWDsSnt+vuNU=,tag:Kc1etC2brsNvDHIO4bEZQw==,type:str]
-    plus_api_token: ""
+    plus_api_token: ENC[AES256_GCM,data:hkm0tAShxecDHdzIJFEhxmlvvxlEU0agTAcy0C3vJcth5zgsmfE5tuftew==,iv:eljvgfqCakHjkuTJa6xtERX/Vbz4c04QHiYAg0TLhcY=,tag:1z51tGlhZTX89PlmbjwLvg==,type:str]
 sops:
     age:
         - enc: |
@@ -145,8 +145,8 @@ sops:
             Wmf9jaBQdgm/dLcghyB7mp4gpPvd/d9A7IYRWrH0rY2Cp/Ng2u/GvA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1v3rwucwe2luzsp2uv834gt9tktf95qcvw78fsg6t2k2fq07z8eas83rz5l
-    lastmodified: "2026-12-15T20:29:44Z"
-    mac: ENC[AES256_GCM,data:MRvvZGgGUEb2R+//VIynEnkI2+zl1gYcoyO3DjX5lYWuBl6HwJ5GrJonF3sfChKf3J9z7EPh1/SAuAaGMyc+va2VMH6eBJDbri1rADs5dy7wzT6x4WC/odC0OsRrH8RaiqWBbJcFV+ZS8/llNBQDRxIMeGgd2S/DVCZn2NoTSn8=,iv:C59gxzGzfIqLmlQGGBEouOduVUgvH4y7QCG8cVpSrYY=,tag:EvD682EP8M07wCgM846gag==,type:str]
+    lastmodified: "2026-12-15T20:41:00Z"
+    mac: ENC[AES256_GCM,data:AnFLw+scCxGii171BBqE9s+QE25FQSxJP58fkrppoUS3fqRuRrGu5XkoR+SHKMuqgnTbIzKljsrfwy0Rz71cVxRqXga07Dmhau1rPrXCDIASPlSgRWuSnMaEdJHDiKKlSVCifjoJlbWpBwQK05aCwG1iYgzG7zADwAJ9xbgrJp4=,iv:HzzoQW9TXeD/6nTq6iFwzxNZRLP25Ez9k88ObUCwxak=,tag:Ct8b6+s4HfYfvneAd9KFOg==,type:str]
     pgp:
         - created_at: "2026-07-08T04:10:08Z"
           enc: |-
