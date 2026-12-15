@@ -46,6 +46,8 @@ in
         sops.templates = lib.mapAttrs' (
             name: _:
             lib.nameValuePair "${name}/secrets.env" {
+                # The container only copies its credentials when it starts
+                restartUnits = [ "container@${name}.service" ];
                 content = lib.generators.toKeyValue { } (
                     builtins.mapAttrs (_: secret: config.sops.placeholder."${name}/${secret}") secretEnv
                 );
