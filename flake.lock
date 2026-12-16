@@ -133,6 +133,21 @@
         "type": "github"
       }
     },
+    "crane_5": {
+      "locked": {
+        "lastModified": 1797383977,
+        "narHash": "sha256-u1XjFo2JhkMnUTMTEdR1GiI5LOnFJf24fobt1D9U9OQ=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "d998cece3aa3e1b6bbb405f361af53b7e3682406",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -1009,6 +1024,27 @@
     },
     "rust-overlay_5": {
       "inputs": {
+        "nixpkgs": [
+          "support-agent",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797427257,
+        "narHash": "sha256-aJDw22pKz/G37ccUC6a38gSKImWBa9qIQmrRWjXcmmI=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "5c68049ceaec8a437a9b51c325e2f6fd40dedd94",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_6": {
+      "inputs": {
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
@@ -1062,13 +1098,22 @@
       }
     },
     "support-agent": {
-      "flake": false,
+      "inputs": {
+        "crane": "crane_5",
+        "flake-utils": [
+          "flake-utils"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_5"
+      },
       "locked": {
-        "lastModified": 1797359013,
-        "narHash": "sha256-skR4t2r5EvpRPIOeNP800Wm+Htt1AOQfYj4gWtu0ql8=",
+        "lastModified": 1797441553,
+        "narHash": "sha256-nI02TaZGpNhRpr/VYr+VbOPXh1B8rzHXRexdB8Hs9oM=",
         "owner": "Polyfrost",
         "repo": "support-agent",
-        "rev": "794bba26c8adf429c7f46ae771461236a5576d19",
+        "rev": "74d71142b6bc4a23809e966336cf4511dab4849a",
         "type": "github"
       },
       "original": {
@@ -1313,7 +1358,7 @@
           "flake-utils"
         ],
         "nixpkgs": "nixpkgs_7",
-        "rust-overlay": "rust-overlay_5"
+        "rust-overlay": "rust-overlay_6"
       },
       "locked": {
         "lastModified": 1755479166,

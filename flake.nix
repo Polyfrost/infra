@@ -104,10 +104,12 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        # No flake upstream, packaged in nixos/modules/services/support-agent
         support-agent = {
             url = "github:Polyfrost/support-agent";
-            flake = false;
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                flake-utils.follows = "flake-utils";
+            };
         };
         modmail = {
             url = "github:Polyfrost/modmail";
