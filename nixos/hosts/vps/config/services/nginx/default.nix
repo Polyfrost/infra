@@ -89,7 +89,16 @@
                     }
 
                     # New websockets across all clients (the key is constant)
-                    limit_req_zone $server_name zone=plus_websocket:1m rate=160r/s;
+                    limit_req_zone $server_name zone=plus_websocket:1m rate=100r/s;
+                    # Plus API requests from game clients (normal peak ~540/s overall). Without it, a mass reconnect
+                    # saturates plus's 30-connection DB pool and websocket setup stalls into a 45s reconnect loop
+                    # (2026-12-17 outage). Browsers (admin dashboard), the store and integrations like EOS get an
+                    # empty key, which limit_req skips
+                    map $http_user_agent $plus_api_limit_key {
+                        default "";
+                        "~^(PolyPlus|OneClient)" $server_name;
+                    }
+                    limit_req_zone $plus_api_limit_key zone=plus_game_api:1m rate=700r/s;
 
                     # Send all access logs over the bridge to vector for processing
                     log_format access_json escape=json '{"msg":"handled request","logger":"$access_logger","ts":$msec,'
@@ -179,7 +188,12 @@
                         };
                     };
                     "plus.polyfrost.org" = org "wildcard" {
-                        "/" = plus;
+                        "/" = plus // {
+                            extraConfig = plus.extraConfig + ''
+                                limit_req zone=plus_game_api burst=350 nodelay;
+                                limit_req_log_level info;
+                            '';
+                        };
                         # Refusing with a 503 before the upgrade makes clients back off, so a mass reconnect
                         # can't overload plus
                         "= /websocket" = plus // {
