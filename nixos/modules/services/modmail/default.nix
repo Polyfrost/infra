@@ -1,13 +1,12 @@
-# Modmail (https://github.com/Polyfrost/modmail): three Discord bots bridging support DMs to plus' support system
+# Modmail (https://github.com/Polyfrost/modmail): a Discord bot bridging support DMs to plus' support system
 { config, lib, ... }:
 let
     instances = lib.filterAttrs (_: instance: instance.enable or true) config.custom.services.modmail.instances;
 
     # Environment variable -> sops secret (under the instance's name) for each instance's secrets.env
     secretEnv = {
-        DISCORD_TOKEN_1 = "discord/token_1";
-        DISCORD_TOKEN_2 = "discord/token_2";
-        DISCORD_TOKEN_3 = "discord/token_3";
+        # The single "Polyfrost Support" bot; it was "Polyfrost Support 1" when modmail ran three
+        DISCORD_TOKEN = "discord/token_1";
         # plus API token with the support_bridge scope
         PLUS_API_TOKEN = "plus_api_token";
     };

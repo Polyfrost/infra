@@ -1,4 +1,4 @@
-# Requires the sops secrets modmail-staging/{discord/token_1,discord/token_2,discord/token_3,plus_api_token}
+# Requires the sops secrets modmail-staging/{discord/token_1,plus_api_token}
 # and the pointer model files in /var/lib/containers-persistent/modmail-staging-pointer-model
 {
     custom.services.modmail.instances."modmail-staging".environment = {
