@@ -61,8 +61,9 @@ in
         eventsConfig = "worker_connections 65536;";
         appendConfig = ''
             worker_rlimit_nofile 262144;
-            # How long connections on old workers get after a reload
-            worker_shutdown_timeout 1h;
+            # How long connections on old workers get after a reload. Each draining generation costs ~2 GB,
+            # and an hour of two stacked generations swapped the 16 GB host to a halt (2026-12-17)
+            worker_shutdown_timeout 10m;
         '';
 
         # Uploads (reposilite, cosmetics) are limited by the services themselves
