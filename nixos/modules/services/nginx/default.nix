@@ -35,6 +35,10 @@ in
         security.acme.defaults.postRun = "systemctl --machine=nginx reload nginx.service || true";
 
         systemd.services."container@nginx" = {
+            # Switch the running container (so nginx reloads and drains old workers) instead of restarting it,
+            # which would drop every websocket at once. Changes to the container's mounts or network still need
+            # a manual `systemctl restart container@nginx`
+            reloadIfChanged = true;
             # Not a hard dependency, so a failing renewal doesn't keep the proxy from starting
             after = certUnits;
             wants = certUnits;
