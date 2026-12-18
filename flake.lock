@@ -1410,11 +1410,11 @@
         "pnpm2nix": "pnpm2nix_2"
       },
       "locked": {
-        "lastModified": 1797007959,
-        "narHash": "sha256-k3sp6aaxgybny/4u56rDgrmMxwhO0JZHFK/i0fqBCDw=",
+        "lastModified": 1797552645,
+        "narHash": "sha256-4OCNSdMIq/4J3K2mnJuxyhgQr3u8aJr6rVB9ObHeCzM=",
         "owner": "Polyfrost",
         "repo": "website",
-        "rev": "71e27cdc3d34af8eab701a2547f86403d6f62c55",
+        "rev": "b14d513ee71964ccdde2ba4f5dbf9fb8aa4a645f",
         "type": "github"
       },
       "original": {
