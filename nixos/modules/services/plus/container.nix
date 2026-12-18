@@ -20,12 +20,41 @@ let
             pkgs'.default;
 in
 {
+    # Plus's sqlx pool drops and reopens connections under load (acquire timeout, 30 min lifetime). Straight
+    # to postgres that floods the postmaster's accept queue with abandoned connections, and the pool never
+    # refills (2026-12-17 outage). pgbouncer accepts instantly and keeps its server connections warm.
+    services.pgbouncer = {
+        enable = true;
+        settings = {
+            databases.${plusInstance.name} =
+                "host=${ips.v6.containers.postgres} port=5432 dbname=${plusInstance.name} user=${plusInstance.name}";
+            pgbouncer = {
+                listen_addr = "127.0.0.1";
+                listen_port = 6432;
+                # Only reachable from inside this container; postgres trusts the container's address
+                auth_type = "any";
+                # Session mode keeps sqlx's prepared statements valid
+                pool_mode = "session";
+                # Plus's pool tops out at 30
+                default_pool_size = 30;
+                max_client_conn = 500;
+                track_extra_parameters = "IntervalStyle, extra_float_digits";
+            };
+        };
+    };
+
     systemd.services.plus = {
         wantedBy = [ "multi-user.target" ];
 
         # Wait for eth0 to get its global address before connecting to postgres
-        after = [ "network-online.target" ];
-        wants = [ "network-online.target" ];
+        after = [
+            "network-online.target"
+            "pgbouncer.service"
+        ];
+        wants = [
+            "network-online.target"
+            "pgbouncer.service"
+        ];
 
         # Retry with backoff instead of giving up on a transient DB failure.
         startLimitIntervalSec = 0;
@@ -33,8 +62,8 @@ in
         environment = {
             BIND_ADDR = "[::]:8080";
             CLIENT_IP_SOURCE = "XRealIp";
-            # Database and user are named after the container
-            DATABASE_URL = "postgresql://${plusInstance.name}@[${ips.v6.containers.postgres}]:5432/${plusInstance.name}";
+            # Through the local pgbouncer below (database and user are named after the container)
+            DATABASE_URL = "postgresql://${plusInstance.name}@127.0.0.1:6432/${plusInstance.name}?sslmode=disable";
 
             S3_BUCKET_REGION = "auto";
             RUST_LOG = "debug,sea_orm=debug,sqlx=warn";
