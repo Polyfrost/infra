@@ -89,7 +89,7 @@
                     }
 
                     # New websockets across all clients (the key is constant)
-                    limit_req_zone $server_name zone=plus_websocket:1m rate=100r/s;
+                    limit_req_zone $server_name zone=plus_websocket:1m rate=80r/s;
                     # Plus API requests from game clients (normal peak ~540/s overall). Without it, a mass reconnect
                     # saturates plus's 30-connection DB pool and websocket setup stalls into a 45s reconnect loop
                     # (2026-12-17 outage). Browsers (admin dashboard), the store and integrations like EOS get an
@@ -198,7 +198,7 @@
                         # can't overload plus
                         "= /websocket" = plus // {
                             extraConfig = plus.extraConfig + ''
-                                limit_req zone=plus_websocket burst=30 nodelay;
+                                limit_req zone=plus_websocket burst=100 nodelay;
                                 limit_req_log_level info;
                             '';
                         };

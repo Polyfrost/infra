@@ -35,8 +35,8 @@ in
                 auth_type = "any";
                 # Session mode keeps sqlx's prepared statements valid
                 pool_mode = "session";
-                # Plus's pool tops out at 30
-                default_pool_size = 30;
+                # Matches plus's own pool (DATABASE_MAX_CONNECTIONS below); postgres allows 100 in total
+                default_pool_size = 60;
                 max_client_conn = 500;
                 track_extra_parameters = "IntervalStyle, extra_float_digits";
             };
@@ -61,12 +61,20 @@ in
 
         environment = {
             BIND_ADDR = "[::]:8080";
+            # Prometheus metrics, scraped by VictoriaMetrics in the monitoring container. nginx only proxies 8080
+            METRICS_ADDR = "[::]:9091";
+            # The support system only runs where the instance opts in (plus versions before this setting always run it)
+            SUPPORT_ENABLED = lib.boolToString (plusInstance.support or false);
             CLIENT_IP_SOURCE = "XRealIp";
             # Through the local pgbouncer below (database and user are named after the container)
             DATABASE_URL = "postgresql://${plusInstance.name}@127.0.0.1:6432/${plusInstance.name}?sslmode=disable";
+            # Keep equal to pgbouncer's default_pool_size above. Plus versions before this setting ignore it and use 30
+            DATABASE_MAX_CONNECTIONS = "60";
 
             S3_BUCKET_REGION = "auto";
-            RUST_LOG = "debug,sea_orm=debug,sqlx=warn";
+            # debug floods journald under load, which then drops the lines that matter. The pool-wait warnings are
+            # covered by the plus_db_pool_* metrics
+            RUST_LOG = "info,sqlx=warn,sqlx::pool::acquire=error";
 
             # Admin-panel settings; StateDirectory below makes it writable under DynamicUser
             SETTINGS_PATH = "/var/lib/plus/settings.json";

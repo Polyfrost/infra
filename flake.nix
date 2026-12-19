@@ -58,7 +58,7 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        plus.url = "github:Polyfrost/plus-backend/v1.18.0";
+        plus.url = "github:Polyfrost/plus-backend/v1.19.0";
         plus-staging.url = "github:Polyfrost/plus-backend?ref=main";
         ursa-minor = {
             # url = "github:NotEnoughUpdates/ursa-minor";
@@ -95,7 +95,8 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard/v2.2.1";
+        # Temporarily on main (normally a release tag, last v2.2.1). Pin back to the next tag
+        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard?ref=main";
         plus-admin-dashboard-staging.url = "github:Polyfrost/plus-admin-dashboard";
         polyhelper = {
             url = "github:Polyfrost/PolyHelperV2";

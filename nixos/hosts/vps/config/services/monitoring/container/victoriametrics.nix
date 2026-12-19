@@ -51,6 +51,11 @@
                     static_configs = [ { targets = [ "[${ips.v6.containers.backend}]:8080" ]; } ];
                 }
                 {
+                    job_name = "plus";
+                    metrics_path = "/metrics";
+                    static_configs = [ { targets = [ "[${ips.v6.containers.plus}]:9091" ]; } ];
+                }
+                {
                     job_name = "forgejo";
                     metrics_path = "/metrics";
                     static_configs = [ { targets = [ "[${ips.v6.containers.forgejo}]:8080" ]; } ];

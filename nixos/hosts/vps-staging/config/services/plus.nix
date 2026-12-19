@@ -3,6 +3,8 @@
         # Staging instance
         "plus-staging" = {
             flakeInput = "plus-staging";
+            # Runs the support system and gets its secrets (SUPPORT_ENABLED)
+            support = true;
 
             environment = {
                 S3_BUCKET_NAME = "plus-staging";

@@ -19,17 +19,24 @@ let
         # One line, with each newline written as \\n: systemd drops a single backslash from EnvironmentFile values
         GITHUB_APP_PRIVATE_KEY = "github/app_private_key";
         GITHUB_WEBHOOK_SECRET = "github/webhook_secret";
+        # Also encrypts group messages, so every instance needs it, support system or not
         MESSAGE_ENCRYPTION_KEYS = "support/message_encryption_keys";
+    };
+    # Only for instances with `support = true`, so others never hold the Anthropic or web push keys
+    supportSecretEnv = {
         SUPPORT_ANTHROPIC_KEYS = "support/anthropic_keys";
         SUPPORT_ANTHROPIC_ADMIN_KEYS = "support/anthropic_admin_keys";
         SUPPORT_VAPID_PRIVATE_KEY = "support/vapid_private_key";
     };
+    secretEnvOf = instance: secretEnv // lib.optionalAttrs (instance.support or false) supportSecretEnv;
 in
 {
     options.custom.services.plus.instances = lib.mkOption {
         description = ''
             Plus backend instances, keyed by container name (which is also the subdomain and the prefix of
-            its secrets). Each gets its own container and database in the postgres container.
+            its secrets). Each gets its own container and database in the postgres container. Set
+            `support = true` to run the support system (SUPPORT_ENABLED) and hand it its secrets; it is off
+            otherwise.
         '';
         default = { };
         type = lib.types.attrsOf lib.types.attrs;
@@ -55,17 +62,20 @@ in
 
         sops.secrets = lib.mkMerge (
             lib.mapAttrsToList (
-                name: _: lib.genAttrs (builtins.map (secret: "${name}/${secret}") (builtins.attrValues secretEnv)) (_: { })
+                name: instance:
+                lib.genAttrs (builtins.map (secret: "${name}/${secret}") (
+                    builtins.attrValues (secretEnvOf instance)
+                )) (_: { })
             ) instances
         );
 
         sops.templates = lib.mapAttrs' (
-            name: _:
+            name: instance:
             lib.nameValuePair "${name}/secrets.env" {
                 # The container only copies its credentials when it starts
                 restartUnits = [ "container@${name}.service" ];
                 content = lib.generators.toKeyValue { } (
-                    builtins.mapAttrs (_: secret: config.sops.placeholder."${name}/${secret}") secretEnv
+                    builtins.mapAttrs (_: secret: config.sops.placeholder."${name}/${secret}") (secretEnvOf instance)
                 );
             }
         ) instances;
