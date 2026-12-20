@@ -19,6 +19,8 @@ let
         # One line, with each newline written as \\n: systemd drops a single backslash from EnvironmentFile values
         GITHUB_APP_PRIVATE_KEY = "github/app_private_key";
         GITHUB_WEBHOOK_SECRET = "github/webhook_secret";
+        # Signs login tokens. Without it every restart logs everyone out
+        TOKEN_KEY = "token_key";
         # Also encrypts group messages, so every instance needs it, support system or not
         MESSAGE_ENCRYPTION_KEYS = "support/message_encryption_keys";
     };

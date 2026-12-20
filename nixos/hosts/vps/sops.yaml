@@ -9,6 +9,7 @@ hydra:
     github_webhook_secret: ENC[AES256_GCM,data:3QCc7fpx0XpMG1BB+x1BIHghH1w7moF1x/LolAx9Imt0HHHJuiIVS/VZknN0tljpYfzlzk4DoZKznN6BD6R6HQ==,iv:elAu+/LO+NNoc3Paf6P405FgHHX3Am/CFkeY59CojHg=,tag:6jcjXzf2dWwBw3gMWRwjpQ==,type:str]
 plus-staging:
     admin_password: ENC[AES256_GCM,data:F/y6ZUc6lEnO+ULIiw2i/iwytR0=,iv:iXJi+1XzlzAppfA2oFcESZsspN0l1I6InrptIW5nlnk=,tag:Kw0fTzdS8rtsdXU6gAncIg==,type:str]
+    token_key: ENC[AES256_GCM,data:+21dP/6KhBwvjsIQlhER2HWgyfW8UAuLF4AopcpEB36QYoPVKME3MOlKgS4=,iv:THi4uLsk6XrNnp9NZKCaYJjQ7k+6bUfD0HFETHgfvA8=,tag:l7ZIag9S9YkHsYnwnhqNhg==,type:str]
     stripe:
         secret: ENC[AES256_GCM,data:dxAovUiXV0W3uqzXq/1s/3zkyFU5WS0njkXkAtaO32tBz37M4uiqUqXq0unwQ1eJpunCduMbb3om/iat8xZJhFFRlpz/nBPNSqg+PnqE3e2UXxjzdcuJPKAGa8RkEouQloQs4TLNhWWxaRM=,iv:egL2JreZ1jpIqJNVYYYkGWkQm2We3X5XKJwczdcw3Ww=,tag:n5GKtkFDTXQW+JDj8RtmNw==,type:str]
         webhook_secret: ENC[AES256_GCM,data:JtsZDww2Gz0YjwJ0GtjnR8D+t/rnZCyrsSdBYlDBho49odFb5pw=,iv:vmPjarvxuHLKCcqMovetl3dpca5aHlHcxTB2RpPYRJA=,tag:LCs538dwYAhj73iqF8yi2Q==,type:str]
@@ -37,6 +38,7 @@ plus-staging:
         vapid_private_key: ENC[AES256_GCM,data:GuSKtVU3r0vjPwqOLyXP2RwDj7zteHGSAwhhmSiqh3xxhiAPnuXvnazWAA==,iv:vveaeOLjtbwGoX6pCtmUd6AuJhDbTNQuMh/WgwHBZOY=,tag:ioyE+JQqjEp9iQrYebhSYA==,type:str]
 plus:
     admin_password: ENC[AES256_GCM,data:DrZaI6Bt5NvgCsDWxqywTCp5Jvs=,iv:+O/yVRoitArcsK4fm0pOMqvXI0a2rXOHo3ztel5Fw8A=,tag:Hg5zqUkI4tl1nwP6EiKDrg==,type:str]
+    token_key: ENC[AES256_GCM,data:6EDwgzBHSvGK9PQ1uoEI3AeBEGLEDDzNgJaE5eOjFKKOES8x4uHuYlz1or8=,iv:DNXlgcE4NEBLGkAI+i+NrdxCluW/dweHCLwxFxnFqlM=,tag:a9blaQlDXElIgQNXiNgviQ==,type:str]
     stripe:
         secret: ENC[AES256_GCM,data:RVgD9X1sZfcZUDYyz9t3/HAKcx3UUPtOTbcILzz7JxgVjTV4w3xxTs36dxfy1LVJTyoKZG5LMjNvzoqFvl1YPuMRIRDa3vzLY6ArK4+R0EjKNlk64lq/1pYDw3rpcy9ikEt1WbucL/B3Dcg=,iv:jji1odqsX8gKBnIGWi78xwzRbAKwsez7TORdxEgGALs=,tag:SLMePOWyN/8KXN6QwNYcWg==,type:str]
         webhook_secret: ENC[AES256_GCM,data:6+F5Nrso539lLo+Axml0lajIYzMaXA7xK9hgsHts61ylzrGLkHU=,iv:8eB45TI/OREPCJBoBnh1qE1FbB2QB/gW8JSVZvlghhI=,tag:fHp6paxit6m/pGvOCykLng==,type:str]
@@ -148,8 +150,8 @@ sops:
             Wmf9jaBQdgm/dLcghyB7mp4gpPvd/d9A7IYRWrH0rY2Cp/Ng2u/GvA==
             -----END AGE ENCRYPTED FILE-----
           recipient: age1v3rwucwe2luzsp2uv834gt9tktf95qcvw78fsg6t2k2fq07z8eas83rz5l
-    lastmodified: "2026-12-15T22:35:54Z"
-    mac: ENC[AES256_GCM,data:8KEMkf5CWAGm1Ski6dF+K5kTsmJDLCCgTbr6tDrJipY/YbPSKQdJCAxm2L5bZNIj3FIgZjbp7ZC+nsLNHBYfr4noFTS/wmqFi7gj5H1L5f1WCVvR5ffEX11ipatSgunuu+n4qmRpqYo6bFPOTUAsMOXjTuyDa6hi7+l6tOqzBcM=,iv:iIBwV4Rc3iBBfKJQYzjlBXXJZ0+O9uR06YJyWrvR5eY=,tag:CZCuZ5k0It1q1UdtCBrWdg==,type:str]
+    lastmodified: "2026-12-20T02:42:35Z"
+    mac: ENC[AES256_GCM,data:r1yFio1beLh+FytV6YWKPXHbanHqMQU8haOZNWoaBimxbG34DuQNd0nlzQjZwyyd7BzRyoyW1HMF3fShzXjvxdGr3nf0iUaNwUFJtHkYEIxjA23sAVwvdGK7YiobrRPXc9rYRyQvs3Zoyyqlu8JowpDZlKx6xPA8AoKxuSyT2iY=,iv:DyPXPj4hzSnirkRnsoclesF+2272z1yxMDOec8cqiMI=,tag:wn0tDBCxh3pG4F+QRm6/pw==,type:str]
     pgp:
         - created_at: "2026-07-08T04:10:08Z"
           enc: |-

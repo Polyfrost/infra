@@ -10,14 +10,8 @@ let
     pkgs' = inputs.${plusInstance.flakeInput}.packages.${system};
     # Newer plus-backend renders in-process (plusrenderer) and no longer ships render-service.
     hasRenderService = pkgs' ? render-service;
-    # plus-backend's cleanCargoSource drops the test fixtures it embeds with include_bytes!, so build from
-    # the unfiltered source. Staging only, as prod's release builds fine.
-    # ponytail: remove once plus-backend keeps testdata in its own source filter
-    plus =
-        if plusInstance.flakeInput == "plus-staging" then
-            pkgs'.default.overrideAttrs { src = inputs.plus-staging; }
-        else
-            pkgs'.default;
+    # Unmodified, so it comes from Cachix: building it here needs over 10 GB of memory
+    plus = pkgs'.default;
 in
 {
     # Plus's sqlx pool drops and reopens connections under load (acquire timeout, 30 min lifetime). Straight
@@ -103,7 +97,8 @@ in
             DynamicUser = true;
             StateDirectory = "plus";
 
-            LimitNOFILE = 65536;
+            # plus turns websockets away 2048 short of this, rather than running out of files
+            LimitNOFILE = 524288;
 
             Restart = "on-failure";
             RestartSec = "5s";
