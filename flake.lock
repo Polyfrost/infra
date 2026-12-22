@@ -798,16 +798,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797372756,
-        "narHash": "sha256-nA1eeOcAmyZ4ORT4ieRSa0brLs+jcU9EGEahXsdCeZw=",
+        "lastModified": 1797391613,
+        "narHash": "sha256-B3O/WwPqiXh3TLXxzjF4ielk7Uey0u0WGbX7/LeHbfo=",
         "owner": "Polyfrost",
         "repo": "plus-website",
-        "rev": "9ce46c73c4673211d4647d62e20d220056e23a75",
+        "rev": "be0b65907b54ecfecf3009830e35354f7e150767",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v1.3.2",
+        "ref": "v1.3.3",
         "repo": "plus-website",
         "type": "github"
       }
