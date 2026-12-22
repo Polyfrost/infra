@@ -28,6 +28,10 @@ in
 
             secrets = [ "${name}/secrets.env" ];
 
+            # Personas (personas.json and the example replies it points to) hold player text, so they're copied by
+            # hand to /var/lib/containers-persistent/${name}-personas on the host
+            persistentDirs."${name}-personas" = "/var/lib/support-agent-personas";
+
             specialArgs.supportAgentInstance = instance // {
                 inherit name;
             };
