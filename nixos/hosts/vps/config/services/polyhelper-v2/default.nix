@@ -3,7 +3,7 @@
 # The bot rewrites its own config.json (config migrations, auto-created channels) and exits to
 # restart, so it lives on disk. On every start, the settings below are merged over it (or over the
 # upstream config.example.json on the first start), so they always win while anything not set here,
-# like the configVersion and auto-created channels, is kept from the bot's own copy.
+# like the auto-created channels, is kept from the bot's own copy.
 #
 # Requires the sops secrets polyhelper-v2/{discord_token,anthropic_api_key,github_token,bridge_token,client_secret}.
 # The staff website is served at support.polyfrost.org through nginx.
@@ -27,6 +27,9 @@
 
     # See docs/config.schema.json upstream for all options
     sops.templates."polyhelper-v2/config.json".content = builtins.toJSON {
+        # Always wins over the bot's own copy, so bump it together with the settings below when upstream does.
+        # If a migration changes a setting that's still here, the bot will restart in a loop
+        configVersion = 10;
         discord = {
             token = config.sops.placeholder."polyhelper-v2/discord_token";
             serverId = "822066990423605249";
@@ -35,8 +38,7 @@
                 moderator = "822070886223052841";
                 support = "997376364460114001";
                 superContributor = "698623223872356413";
-                devAccess = "1388282908443148378";
-                testerPing = "1569917434238861332";
+                betaTesterPing = "1569917434238861332";
             };
             # Pinned to the existing channels. Anything set here can't be overwritten by the bot.
             channels = {
@@ -44,8 +46,8 @@
                 ticketLogs = "1570299816083329157";
                 botLogs = "1225178336532369598";
                 sparkAnalysis = "1564271932814401556";
-                testersChat = "1262485089615351829";
             };
+            categories.betaTesters = "1262484948313702511";
         };
         sparkAnalysis = {
             enabled = true;
