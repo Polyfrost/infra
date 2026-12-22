@@ -1385,11 +1385,11 @@
         "pnpm2nix": "pnpm2nix"
       },
       "locked": {
-        "lastModified": 1792181747,
-        "narHash": "sha256-hUHuMVn5RnryFBSTzxVS28dCxRo7Z4MJYSULIvUGMeI=",
+        "lastModified": 1797978002,
+        "narHash": "sha256-BrgidWUr/KwHHnZCqKTntua+4LtdiC9SDCd3+PB4y9U=",
         "owner": "Polyfrost",
         "repo": "website",
-        "rev": "5806422d5c3c8f61fce118febd8bccabada50513",
+        "rev": "940aef52a22eae9361da8cd4c07f769aa72b628c",
         "type": "github"
       },
       "original": {
