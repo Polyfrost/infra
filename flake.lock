@@ -774,11 +774,11 @@
         "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
-        "lastModified": 1797979044,
-        "narHash": "sha256-ufPEONwmEAKp/tOspuZ+cFnlh+XcP7/vWqfNhdM1hzI=",
+        "lastModified": 1797982879,
+        "narHash": "sha256-4vRNgMiTou7drmTVTJRnZsBh1x8PUjYLid5fG8eQkmQ=",
         "owner": "Polyfrost",
         "repo": "plus-backend",
-        "rev": "722343a89586963810ec8fe2f249014184b24bc6",
+        "rev": "9b59a8930f31feb745ca3f2eeb81742c0dfb0bfb",
         "type": "github"
       },
       "original": {
