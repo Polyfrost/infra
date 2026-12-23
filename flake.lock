@@ -752,11 +752,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1797979066,
-        "narHash": "sha256-b3l/lY2EC23ADDVbSelov8s69yvGC0+d46Zg55kZlRY=",
+        "lastModified": 1797986204,
+        "narHash": "sha256-H5tTIabIFaOmOnw6GRbu1mqHS2+dB27f6NUIGX1SDa0=",
         "owner": "Polyfrost",
         "repo": "plus-admin-dashboard",
-        "rev": "c982d22080529aa8b148c537919132d027dcd9a5",
+        "rev": "7aac0ffac6faa4edcbdfebd030dc60c86b7bb75d",
         "type": "github"
       },
       "original": {
@@ -774,11 +774,11 @@
         "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
-        "lastModified": 1797982879,
-        "narHash": "sha256-4vRNgMiTou7drmTVTJRnZsBh1x8PUjYLid5fG8eQkmQ=",
+        "lastModified": 1797992825,
+        "narHash": "sha256-HeLSLufAG8Nae9LSdmDUvvc99vvrs2W8TRGqwNlIx68=",
         "owner": "Polyfrost",
         "repo": "plus-backend",
-        "rev": "9b59a8930f31feb745ca3f2eeb81742c0dfb0bfb",
+        "rev": "d6d07a76f51d4742cf5eeb596ea554206f554163",
         "type": "github"
       },
       "original": {
@@ -1109,11 +1109,11 @@
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1797979181,
-        "narHash": "sha256-2gjgCo5bDz9UnVSGWppJRtFO6qzwEMKW2etexujymYU=",
+        "lastModified": 1797992444,
+        "narHash": "sha256-ws2J0tN4IjUVitHVeWEj4IiL0MyuoxYMC8AnuOfNwhM=",
         "owner": "Polyfrost",
         "repo": "support-agent",
-        "rev": "041b1e00cd92d98764e7b56b30b7448e774ca425",
+        "rev": "0ccc40facd21843f1822fbf31ba26fc953d12b9a",
         "type": "github"
       },
       "original": {
