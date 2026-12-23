@@ -31,6 +31,9 @@ in
             # Personas (personas.json and the example replies it points to) hold player text, so they're copied by
             # hand to /var/lib/containers-persistent/${name}-personas on the host
             persistentDirs."${name}-personas" = "/var/lib/support-agent-personas";
+            # The container root is a tmpfs, so repo clones would fill the host's memory. This is where systemd puts
+            # the CacheDirectory of a DynamicUser service
+            persistentDirs."${name}-cache" = "/var/cache/private/support-agent";
 
             specialArgs.supportAgentInstance = instance // {
                 inherit name;

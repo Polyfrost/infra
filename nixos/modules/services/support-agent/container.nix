@@ -21,6 +21,11 @@
             EnvironmentFile = "/run/host/credentials/${supportAgentInstance.name}.secrets.env";
 
             DynamicUser = true;
+            # The agent keeps its repo clones and mod jars in `repos` and `mods` under the working directory
+            CacheDirectory = "support-agent";
+            WorkingDirectory = "%C/support-agent";
+            # Player-named mod jars are parsed in process, so a hostile one may only take down the agent
+            MemoryMax = "1G";
 
             Restart = "on-failure";
             RestartSec = "5s";
