@@ -1109,11 +1109,11 @@
         "rust-overlay": "rust-overlay_5"
       },
       "locked": {
-        "lastModified": 1798063843,
-        "narHash": "sha256-eZBF60rAt93cVo5bsUx+HXB6ok1q7+BsBQGawL2CBXk=",
+        "lastModified": 1798071556,
+        "narHash": "sha256-o8jVdK9bhSn+N1f6MTAvtPfQwhj0CZdbEppnLZbfUyI=",
         "owner": "Polyfrost",
         "repo": "support-agent",
-        "rev": "2b474e668b259c3ced8e8241ed9edd37c1753c9d",
+        "rev": "135bf07c2d1483edd16f2bdebf0dc4beeb4da38a",
         "type": "github"
       },
       "original": {
