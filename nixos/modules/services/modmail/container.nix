@@ -29,7 +29,7 @@
             Restart = "on-failure";
             RestartSec = "5s";
 
-            ExecStart = lib.getExe inputs.modmail.packages.${system}.default;
+            ExecStart = lib.getExe inputs.${modmailInstance.flakeInput}.packages.${system}.default;
         };
     };
 }

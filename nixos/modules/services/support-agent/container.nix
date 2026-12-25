@@ -32,7 +32,7 @@
             # Running turns get SUPPORT_AGENT_SHUTDOWN_GRACE_SECS (60 by default) to finish
             TimeoutStopSec = "90s";
 
-            ExecStart = lib.getExe inputs.support-agent.packages.${system}.default;
+            ExecStart = lib.getExe inputs.${supportAgentInstance.flakeInput}.packages.${system}.default;
         };
     };
 }

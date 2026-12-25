@@ -58,7 +58,7 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        plus.url = "github:Polyfrost/plus-backend/v1.21.0";
+        plus.url = "github:Polyfrost/plus-backend/v1.21.2";
         plus-staging.url = "github:Polyfrost/plus-backend?ref=main";
         ursa-minor = {
             # url = "github:NotEnoughUpdates/ursa-minor";
@@ -95,8 +95,7 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        # Temporarily on main (normally a release tag, last v2.2.1). Pin back to the next tag
-        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard/v2.3.0";
+        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard/v2.3.1";
         plus-admin-dashboard-staging.url = "github:Polyfrost/plus-admin-dashboard";
         polyhelper = {
             url = "github:Polyfrost/PolyHelperV2";
@@ -106,6 +105,13 @@
             };
         };
         support-agent = {
+            url = "github:Polyfrost/support-agent/v0.1.0";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                flake-utils.follows = "flake-utils";
+            };
+        };
+        support-agent-staging = {
             url = "github:Polyfrost/support-agent";
             inputs = {
                 nixpkgs.follows = "nixpkgs";
@@ -113,6 +119,13 @@
             };
         };
         modmail = {
+            url = "github:Polyfrost/modmail/v0.1.0";
+            inputs = {
+                nixpkgs.follows = "nixpkgs";
+                flake-utils.follows = "flake-utils";
+            };
+        };
+        modmail-staging = {
             url = "github:Polyfrost/modmail";
             inputs = {
                 nixpkgs.follows = "nixpkgs";

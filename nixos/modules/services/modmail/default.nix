@@ -15,7 +15,7 @@ in
     options.custom.services.modmail.instances = lib.mkOption {
         description = ''
             Modmail instances, keyed by container name (which is also the prefix of its secrets in sops).
-            Each takes `environment` (PLUS_API_URL, GUILD_ID, ...) and an optional `enable` (default true).
+            Each takes `flakeInput`, `environment` (PLUS_API_URL, GUILD_ID, ...) and an optional `enable` (default true).
         '';
         default = { };
         type = lib.types.attrsOf lib.types.attrs;

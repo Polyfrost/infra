@@ -16,7 +16,7 @@ in
     options.custom.services.support-agent.instances = lib.mkOption {
         description = ''
             Support agent instances, keyed by container name (which is also the prefix of its secrets in sops).
-            Each takes `environment` (SUPPORT_AGENT_BACKEND_URL, ...) and an optional `enable` (default true).
+            Each takes `flakeInput`, `environment` (SUPPORT_AGENT_BACKEND_URL, ...) and an optional `enable` (default true).
         '';
         default = { };
         type = lib.types.attrsOf lib.types.attrs;

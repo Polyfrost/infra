@@ -3,6 +3,8 @@
         # Production instance
         "plus" = {
             flakeInput = "plus";
+            # Runs the support system and gets its secrets (SUPPORT_ENABLED)
+            support = true;
 
             environment = {
                 S3_BUCKET_NAME = "plus";
@@ -19,9 +21,13 @@
                 DISCORD_REDIRECT_URI = "https://plus.polyfrost.org/account/links/discord/callback";
                 DASHBOARD_ORIGINS = "https://plus-admin.polyfrost.org";
                 RUST_LOG = "info,sqlx=warn,sqlx::pool::acquire=error";
-                # Prod has no message encryption key yet (its sops secret is empty), and without this plus
-                # refuses to start. Messages stay plain text, as before v1.19.0
-                MESSAGE_ENCRYPTION_ALLOW_PLAINTEXT = "1";
+                MESSAGE_ENCRYPTION_KEY_ID = "k1";
+                GITHUB_APP_ID = "6134677";
+                SUPPORT_PUBLIC_URL = "https://plus.polyfrost.org";
+                SUPPORT_VAPID_PUBLIC_KEY = "BHc3nH7gVr7Zdg2uTnhhxKPtXirzf63KqH14mmqsv5-_wV5S592F2zJehBnZvriuCShooqVibvzS4Q6Xv9f-taw";
+                # The "Polyfrost Support" bot modmail logs in as
+                SUPPORT_BOT_USER_ID = "1582033854523244720";
+                SUPPORT_VAPID_SUBJECT = "mailto:contact@atmofrost.org";
             };
         };
     };

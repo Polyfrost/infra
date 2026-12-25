@@ -2,8 +2,7 @@
 # and the pointer model files in /var/lib/containers-persistent/modmail-pointer-model
 {
     custom.services.modmail.instances."modmail" = {
-        # Off until plus prod has the support bridge (not in v1.18.0) and the secrets are in sops
-        enable = false;
+        flakeInput = "modmail";
 
         environment = {
             PLUS_API_URL = "https://plus.polyfrost.org";
