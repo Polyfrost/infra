@@ -4,6 +4,7 @@
 
         ./backend
         ./certificates.nix
+        ./excalidraw
         ./hydra
         ./modmail.nix
         ./monitoring

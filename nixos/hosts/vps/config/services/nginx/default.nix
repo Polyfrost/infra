@@ -123,6 +123,7 @@
                         "ursa-minor-dsm"
                         "ursa-minor-pss"
                         "polyhelper-v2"
+                        "excalidraw"
                     ] (name: mkUpstream "${name}.containers:8080")
                     // {
                         hydra = mkUpstream "host.containers:3000";
@@ -213,6 +214,67 @@
                             extraConfig = "client_max_body_size 100m;";
                         };
                     };
+                    # Excalidraw, for anyone who can sign in to the admin dashboard. Signing in here gets a separate
+                    # dashboard session, in a cookie of this domain that only plus is ever sent
+                    "draw.polyfrost.org" =
+                        let
+                            # Only the listed headers are passed on, so no other kind of plus token is accepted
+                            plusRequest = ''
+                                proxy_pass_request_headers off;
+                                proxy_set_header Host plus.polyfrost.org;
+                                proxy_set_header Origin https://plus-admin.polyfrost.org;
+                                proxy_set_header X-Real-IP $remote_addr;
+                            '';
+                        in
+                        org "wildcard" {
+                            "/" = proxy "excalidraw" // {
+                                extraConfig = ''
+                                    auth_request /.auth;
+                                    # Not a redirect, to keep the room in the URL's hash
+                                    error_page 401 /.login.html;
+
+                                    proxy_set_header Host $host;
+                                    proxy_set_header Upgrade $http_upgrade;
+                                    proxy_set_header Connection $upstream_connection;
+                                    proxy_set_header Cookie "";
+                                    # Don't cut off idle websockets
+                                    proxy_read_timeout 1d;
+                                    proxy_send_timeout 1d;
+                                '';
+                            };
+                            # Any endpoint that needs a dashboard session works. /v1/me doesn't: it takes game tokens too
+                            "= /.auth" = {
+                                proxyPass = "http://plus/v1/oauth/grants";
+                                extraConfig = ''
+                                    internal;
+                                    proxy_method GET;
+                                    proxy_pass_request_body off;
+                                    ${plusRequest}
+                                    proxy_set_header Content-Length "";
+                                    proxy_set_header Cookie $http_cookie;
+                                '';
+                            };
+                            "= /.login.html" = {
+                                alias = "${../excalidraw/login.html}";
+                                extraConfig = ''
+                                    internal;
+                                    add_header Cache-Control no-store always;
+                                '';
+                            };
+                            "= /login" = {
+                                proxyPass = "http://plus/v1/dashboard/login";
+                                extraConfig = ''
+                                    # Plus checks this itself, but the origin it gets is replaced below
+                                    if ($http_origin != "https://draw.polyfrost.org") {
+                                        return 403;
+                                    }
+                                    ${plusRequest}
+                                    proxy_set_header Content-Type $http_content_type;
+                                    # Strict would ask to sign in again on every link opened from another site
+                                    proxy_cookie_flags __Host-plus_session samesite=lax;
+                                '';
+                            };
+                        };
                     "hydra.polyfrost.org" = org "wildcard" { "/" = proxy "hydra"; };
 
                     # Handle all unmatched requests as a 404

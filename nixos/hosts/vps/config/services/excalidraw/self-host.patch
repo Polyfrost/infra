@@ -1,0 +1,95 @@
+diff --git a/excalidraw-app/data/firebase.ts b/excalidraw-app/data/firebase.ts
+index 0e98f5f8..e7ad61ee 100644
+--- a/excalidraw-app/data/firebase.ts
++++ b/excalidraw-app/data/firebase.ts
+@@ -27,7 +27,7 @@ import { getSyncableElements } from "./syncable";
+ 
+ import type Portal from "../collab/Portal";
+ import type { Socket } from "socket.io-client";
+-import type { Bytes } from "firebase/firestore";
++import type { Bytes } from "./firebaseSDK";
+ import type { UploadMetadata } from "firebase/storage";
+ import type { SyncableExcalidrawElement } from "./syncable";
+ 
+@@ -285,10 +285,9 @@ export const loadFilesFromFirebase = async (
+   await Promise.all(
+     [...new Set(filesIds)].map(async (id) => {
+       try {
+-        const url = `https://firebasestorage.googleapis.com/v0/b/${
+-          FIREBASE_CONFIG.storageBucket
+-        }/o/${encodeURIComponent(prefix.replace(/^\//, ""))}%2F${id}`;
+-        const response = await fetch(`${url}?alt=media`);
++        const response = await fetch(
++          `/storage/${prefix.replace(/^\//, "")}/${id}`,
++        );
+         if (response.status < 400) {
+           const arrayBuffer = await response.arrayBuffer();
+ 
+diff --git a/excalidraw-app/data/index.ts b/excalidraw-app/data/index.ts
+index f20f46f9..2344b073 100644
+--- a/excalidraw-app/data/index.ts
++++ b/excalidraw-app/data/index.ts
+@@ -287,11 +287,16 @@ export const exportToBackend = async (
+       maxBytes: FILE_UPLOAD_MAX_BYTES,
+     });
+ 
+-    const response = await fetch(BACKEND_V2_POST, {
+-      method: "POST",
++    const id = await generateRoomId();
++    const response = await fetch(`${BACKEND_V2_POST}${id}`, {
++      method: "PUT",
+       body: payload.buffer,
+     });
+-    const json = await response.json();
++    const json: { id?: string; error_class?: string } = response.ok
++      ? { id }
++      : response.status === 413
++      ? { error_class: "RequestTooLargeError" }
++      : {};
+     if (json.id) {
+       const url = new URL(window.location.href);
+       // We need to store the key (and less importantly the id) as hash instead
+diff --git a/excalidraw-app/index.html b/excalidraw-app/index.html
+index 1c29d722..5b57f50b 100644
+--- a/excalidraw-app/index.html
++++ b/excalidraw-app/index.html
+@@ -214,39 +214,5 @@
+     </header>
+     <div id="root"></div>
+     <script type="module" src="index.tsx"></script>
+-    <% if (typeof PROD != 'undefined' && PROD == true) { %>
+-    <!-- 100% privacy friendly analytics -->
+-    <script>
+-      // need to load this script dynamically bcs. of iframe embed tracking
+-      var scriptEle = document.createElement("script");
+-      scriptEle.setAttribute(
+-        "src",
+-        "https://scripts.simpleanalyticscdn.com/latest.js",
+-      );
+-      scriptEle.setAttribute("type", "text/javascript");
+-      scriptEle.setAttribute("defer", true);
+-      scriptEle.setAttribute("async", true);
+-      // if iframe
+-      if (window.self !== window.top) {
+-        scriptEle.setAttribute("data-auto-collect", true);
+-      }
+-
+-      document.body.appendChild(scriptEle);
+-
+-      // if iframe
+-      if (window.self !== window.top) {
+-        scriptEle.addEventListener("load", () => {
+-          if (window.sa_pageview) {
+-            window.window.sa_event(action, {
+-              category: "iframe",
+-              label: "embed",
+-              value: window.location.pathname,
+-            });
+-          }
+-        });
+-      }
+-    </script>
+-    <!-- end LEGACY GOOGLE ANALYTICS -->
+-    <% } %>
+   </body>
+ </html>

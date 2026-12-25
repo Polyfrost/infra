@@ -24,6 +24,7 @@
             "polyhelper-v2"
             "modmail"
             "support-agent"
+            "excalidraw"
         ];
 
         v4.cidr = "172.25.0.0/24";
