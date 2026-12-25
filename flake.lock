@@ -1209,16 +1209,16 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1798203300,
-        "narHash": "sha256-D5qP+BQfH5seIQ+h8wuf64RwYUuyQaiv0EYWLcQrVIY=",
+        "lastModified": 1798242849,
+        "narHash": "sha256-SrY09HmGDsK79q9PHEH4cPsZMg/xNWHKjuOYi7ED6k4=",
         "owner": "Polyfrost",
         "repo": "support-agent",
-        "rev": "fec7753776df4413f842d95b63752ffe0da56770",
+        "rev": "ba7219db1c3182322499357e3d06ac48076434c8",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "repo": "support-agent",
         "type": "github"
       }
@@ -1235,11 +1235,11 @@
         "rust-overlay": "rust-overlay_7"
       },
       "locked": {
-        "lastModified": 1798203300,
-        "narHash": "sha256-D5qP+BQfH5seIQ+h8wuf64RwYUuyQaiv0EYWLcQrVIY=",
+        "lastModified": 1798242849,
+        "narHash": "sha256-SrY09HmGDsK79q9PHEH4cPsZMg/xNWHKjuOYi7ED6k4=",
         "owner": "Polyfrost",
         "repo": "support-agent",
-        "rev": "fec7753776df4413f842d95b63752ffe0da56770",
+        "rev": "ba7219db1c3182322499357e3d06ac48076434c8",
         "type": "github"
       },
       "original": {
