@@ -59,7 +59,7 @@
             };
         };
         plus.url = "github:Polyfrost/plus-backend/v1.21.3";
-        plus-staging.url = "github:Polyfrost/plus-backend?ref=main";
+        plus-staging.url = "github:Polyfrost/plus-backend?ref=feat/phone-messages";
         ursa-minor = {
             # url = "github:NotEnoughUpdates/ursa-minor";
             url = "github:Polyfrost/ursa-minor"; # Fork w/ prometheus metrics support

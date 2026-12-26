@@ -830,16 +830,16 @@
         "treefmt-nix": "treefmt-nix_5"
       },
       "locked": {
-        "lastModified": 1798242846,
-        "narHash": "sha256-XB/kELULnRUFFR9mhFdNFxJU29GAP/5z+lXtdvDowoM=",
+        "lastModified": 1798243792,
+        "narHash": "sha256-s06Xo4Hvwz+4+p5PvC/jLXliAA1WxD1SdskbSvv5mW4=",
         "owner": "Polyfrost",
         "repo": "plus-backend",
-        "rev": "f97415af51490e1f8783e1eb9129e476d4821890",
+        "rev": "a337637c7c97f4b0b25512c4bc8e188250ea94c6",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "main",
+        "ref": "feat/phone-messages",
         "repo": "plus-backend",
         "type": "github"
       }
