@@ -95,7 +95,7 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard/v2.3.1";
+        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard/v2.3.2";
         plus-admin-dashboard-staging.url = "github:Polyfrost/plus-admin-dashboard";
         polyhelper = {
             url = "github:Polyfrost/PolyHelperV2";
