@@ -768,16 +768,16 @@
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
-        "lastModified": 1798242846,
-        "narHash": "sha256-XB/kELULnRUFFR9mhFdNFxJU29GAP/5z+lXtdvDowoM=",
+        "lastModified": 1798246753,
+        "narHash": "sha256-CBqgCfC2WOAucQAWkAzh9E9lLPln/4Ae+79T4VFAKd4=",
         "owner": "Polyfrost",
         "repo": "plus-backend",
-        "rev": "f97415af51490e1f8783e1eb9129e476d4821890",
+        "rev": "9726663d5c0621d4c7a068ce8edcae0fd9f2ff5e",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v1.21.3",
+        "ref": "v1.21.4",
         "repo": "plus-backend",
         "type": "github"
       }
