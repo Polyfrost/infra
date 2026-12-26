@@ -221,6 +221,7 @@
                         let
                             containerBackups = {
                                 reposilite = [ "reposilite" ];
+                                excalidraw = [ "excalidraw" ];
                             };
                         in
                         builtins.mapAttrs (container: backups: {

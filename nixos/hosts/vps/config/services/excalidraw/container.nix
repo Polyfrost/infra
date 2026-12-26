@@ -20,7 +20,19 @@ in
         group = "nginx";
         mode = "0700";
     };
-    systemd.services.nginx.serviceConfig.ReadWritePaths = [ "/var/lib/excalidraw" ];
+    systemd.services.nginx = {
+        serviceConfig.ReadWritePaths = [ "/var/lib/excalidraw" ];
+        # Opens the shared board when the address has no hash, so any other hash (like #local) gives a private canvas.
+        # Made here because the board's key can't be in this public repository. Losing the file loses the board
+        preStart = ''
+            board=/var/lib/excalidraw/board.js
+            if [ ! -s "$board" ]; then
+                random() { head -c 16 /dev/urandom | base64 | tr '+/' '-_' | tr -d '='; }
+                echo "if (!location.hash) history.replaceState(null, \"\", \"#room=$(random),$(random)\");" > "$board.new"
+                mv "$board.new" "$board"
+            fi
+        '';
+    };
 
     services.nginx = {
         enable = true;
@@ -42,6 +54,11 @@ in
                 "/".tryFiles = "$uri $uri/ =404";
                 # Always ask again, so that the sign-in page shows once the session has expired
                 "= /index.html".extraConfig = "add_header Cache-Control no-cache;";
+
+                "= /board.js" = {
+                    alias = "/var/lib/excalidraw/board.js";
+                    extraConfig = "add_header Cache-Control no-store;";
+                };
 
                 "/socket.io/" = {
                     proxyPass = "http://127.0.0.1:3002";
@@ -68,4 +85,45 @@ in
             };
         };
     };
+
+    # Backups
+    systemd.services.restic-backups-excalidraw.serviceConfig.LoadCredential = [
+        "password:backups.passwords.restic.forgejo"
+        "ssh_private_key:backups.sftp.private_key"
+        "ssh_known_hosts:backups.sftp.known_hosts"
+        "repository:restic.repository"
+    ];
+    services.restic.backups.excalidraw =
+        let
+            credentialsDir = "/run/credentials/restic-backups-excalidraw.service";
+        in
+        {
+            initialize = true;
+            createWrapper = false; # Broken due to systemd credentials
+            passwordFile = "%d/password";
+            repositoryFile = "${credentialsDir}/repository";
+
+            extraOptions =
+                let
+                    sftpArgs = [
+                        "-i ${credentialsDir}/ssh_private_key"
+                        "-o UserKnownHostsFile=${credentialsDir}/ssh_known_hosts"
+                    ];
+                in
+                [ "sftp.args='${builtins.concatStringsSep " " sftpArgs}'" ];
+
+            paths = [ "/var/lib/excalidraw" ];
+
+            timerConfig = {
+                OnCalendar = "daily";
+                Persistent = true;
+                RandomizedDelaySec = "10m";
+            };
+
+            # Keep all snapshots in the last week, and one every week for a month
+            pruneOpts = [
+                "--keep-daily 7"
+                "--keep-weekly 4"
+            ];
+        };
 }

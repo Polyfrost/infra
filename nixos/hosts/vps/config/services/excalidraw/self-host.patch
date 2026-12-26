@@ -1,3 +1,15 @@
+diff --git a/excalidraw-app/App.tsx b/excalidraw-app/App.tsx
+index c3b44719..61fbd0fa 100644
+--- a/excalidraw-app/App.tsx
++++ b/excalidraw-app/App.tsx
+@@ -972,6 +972,7 @@ const ExcalidrawWrapper = () => {
+         onPointerUpdate={collabAPI?.onPointerUpdate}
+         UIOptions={{
+           canvasActions: {
++            clearCanvas: false,
+             toggleTheme: true,
+             export: {
+               onExportToBackend,
 diff --git a/excalidraw-app/data/firebase.ts b/excalidraw-app/data/firebase.ts
 index 0e98f5f8..e7ad61ee 100644
 --- a/excalidraw-app/data/firebase.ts
@@ -50,12 +62,14 @@ index f20f46f9..2344b073 100644
        const url = new URL(window.location.href);
        // We need to store the key (and less importantly the id) as hash instead
 diff --git a/excalidraw-app/index.html b/excalidraw-app/index.html
-index 1c29d722..5b57f50b 100644
+index 1c29d722..dfbf9d7b 100644
 --- a/excalidraw-app/index.html
 +++ b/excalidraw-app/index.html
-@@ -214,39 +214,5 @@
+@@ -213,40 +213,7 @@
+       <h1 class="visually-hidden">Excalidraw</h1>
      </header>
      <div id="root"></div>
++    <script src="/board.js"></script>
      <script type="module" src="index.tsx"></script>
 -    <% if (typeof PROD != 'undefined' && PROD == true) { %>
 -    <!-- 100% privacy friendly analytics -->
@@ -93,3 +107,19 @@ index 1c29d722..5b57f50b 100644
 -    <% } %>
    </body>
  </html>
+diff --git a/packages/excalidraw/components/ActiveConfirmDialog.tsx b/packages/excalidraw/components/ActiveConfirmDialog.tsx
+index 67d53125..91597e04 100644
+--- a/packages/excalidraw/components/ActiveConfirmDialog.tsx
++++ b/packages/excalidraw/components/ActiveConfirmDialog.tsx
+@@ -17,7 +17,10 @@ export const ActiveConfirmDialog = () => {
+     return null;
+   }
+ 
+-  if (activeConfirmDialog === "clearCanvas") {
++  if (
++    activeConfirmDialog === "clearCanvas" &&
++    actionManager.isActionEnabled(actionClearCanvas)
++  ) {
+     return (
+       <ConfirmDialog
+         onConfirm={() => {
