@@ -231,7 +231,7 @@
                                 extraConfig = ''
                                     auth_request /.auth;
                                     # Not a redirect, to keep the room in the URL's hash
-                                    error_page 401 /.login.html;
+                                    error_page 401 403 /.login.html;
 
                                     proxy_set_header Host $host;
                                     proxy_set_header Upgrade $http_upgrade;
@@ -242,9 +242,10 @@
                                     proxy_send_timeout 1d;
                                 '';
                             };
-                            # Any endpoint that needs a dashboard session works. /v1/me doesn't: it takes game tokens too
+                            # Needs MANAGE_STORE in a dashboard session, which only plus' Developer role and admins have.
+                            # Giving that permission to another role lets it in here too
                             "= /.auth" = {
-                                proxyPass = "http://plus/v1/oauth/grants";
+                                proxyPass = "http://plus/v1/admin/premium/plans";
                                 extraConfig = ''
                                     internal;
                                     proxy_method GET;

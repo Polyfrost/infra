@@ -15,7 +15,7 @@
     <body>
         <main>
             <h1>Polyfrost Draw</h1>
-            <p>Use the Microsoft account you sign in to the admin dashboard with.</p>
+            <p>For Polyfrost developers. Use the Microsoft account you sign in to the admin dashboard with.</p>
             <button id="sign-in">Sign in with Microsoft</button>
             <p id="status" role="status"></p>
         </main>
@@ -121,6 +121,8 @@
                     status.textContent = error.message;
                     button.disabled = false;
                 }
+            } else if (performance.getEntriesByType("navigation")[0]?.responseStatus === 403) {
+                status.textContent = "Your account isn't a Polyfrost developer. Ask an admin for the Developer role.";
             }
         </script>
     </body>
