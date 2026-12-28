@@ -1,4 +1,9 @@
 {
+    sops.secrets."plus-staging/support/anthropic_keys" = {
+        sopsFile = ../../../common/claude-keys.yaml;
+        key = "anthropic_keys";
+    };
+
     custom.services.plus.instances = {
         # Staging instance
         "plus-staging" = {

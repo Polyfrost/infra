@@ -17,3 +17,13 @@ creation_rules:
                 - *admin_wyvest
                 - *admin_lynith
                 - *host_vps
+    # Claude API keys of the support system
+    - path_regex: nixos/hosts/common/claude-keys\.yaml$
+      key_groups:
+          - pgp:
+                - *admin_ty
+                - *admin_deftu
+            age:
+                - *admin_wyvest
+                - *admin_lynith
+                - *host_vps

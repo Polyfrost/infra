@@ -1,0 +1,57 @@
+anthropic_keys: ENC[AES256_GCM,data:rJJIQg3SsHxN2/crwgqX7TWuI1KabqawFdX2mvDe0aQ50fjhQZYqjn047pG99oySw7kxINMX2ed0KYXWhQF26kQvbI7OodjVIDeCmB6sx2cp3iWabWzHQaJPQI+rxeNfZo0Poam74pte0iRixMc32XltZd9K/UdkV+meTuKszDQ6f6Sg6E3BJvESBpkEW9LCoZ8ghmjf1UTwW9owmhuCMyH1Nvwfp295JgbHKSVfVm/chWlDzfHteHreu6NGZKNF/qgimIxyuSml2c5Ws4RAO0AAXHRgs2YkQMM0xBJxwlzxZUJ++0lLttp3585SQoWRLuYRa57Q4I7ExKCO5mmaA4E/kXSyd2NOURwj220k5XnTSmb6Iq4Ne5WpSfovKj+duvG+y7w86HHSqF14TAr0LrnO8pBHHZB8oj/RX3RPTMiEgQr+rOFtAb94ypDaU+5SFkooJqqVKpAw+zX+4jihNlvwZPWGw/0k/2PKj1g+em37ol3FvcL55HCqUqqHaztcUqiRuHhIIJDPIgRFm36P0zwGOwMJuL5rTIx3trqYeXGo31XDVR/Km3/56MYBsiNBjD/4IIV2c0ovBwIlzmusIcBOR+iLs5h9i6gMe5BdwWiPS10ies4juaFLxMwdDEwabgDuE21VnmFZmBQ0qVOvgyF5vsS98eegTSol+GLdCFsIN1eIpCfnqXlApYLmZ5jrx5jyu3AdCVBvoIvJRTtoGt4nb3E32DxeQQzNCpxYnTN79q+kToziwxo=,iv:dlWto4CVYdRqO70O+rnL7U1RoZvtUHYqKPW+LLHQyuo=,tag:oM3b3XWUJdDVzHcryaEIig==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBiOEoyOWkvUzAwMnY1TjZr
+            cDZNQmN3WUdkOUJOaC80TU9odEpQNFBVV1NVCldGRGJmY1ZsNE83NW1uUHM4OUs4
+            YVQ2Y3BLSXA2YzhaUzlYamdzVThkeWcKLS0tIGJ6OVN2T0xzd0sySFZFVnE4ZnRa
+            ZVNNYXArQVV0WGFsQUN3UVJkWUdqbTgK3NL4JP0ngsLMKSi6nfEZbbYH7rMWycD5
+            oJDSa1D/yHzB5HO5Yghhu7pc75uSqSmtvV5a63ipsifFE55AiN/VHg==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1xjn9d59krlnf4yzmzw2ar0ugs6ma4j9hww6tp6mcg4kmqddgwgjqgwwlpe
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBoOEtJY1RvUWRuUG43K1RG
+            cnp6MmlEOHl6WU5qVm9MbnpQVXFFMzhKcHcwCll5NENjZy84NnVSQ3pUeFhqcXp5
+            OEFwQitDWS9GZ0xlMmZOL0JvYjQ2ekEKLS0tIDhMeWsrOTAwOU9CdUs5TzZFNG0y
+            Z2lhdC9rTDBZL3hoQVBlS3lkR2QyQ1EKN0ft2bk/OCZP1V4tVgZG1Y4QqjLHFeq0
+            h7tpJSsPGWQeVS5U1aujBGZ6UOHs8+D069uuk4WIgeBtgr4WNWx5DA==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1uu7yllndqxm28z4n9lpkz3kgqnvskmcclps8je9x36ugc6lumvts7dcrw9
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBtQm0wSE9URFlWdmgrZzl3
+            V1JnSE9QM293Ykt6aTd4UzRMbHFMU3pacVEwCjlvcUJrS0F3Q0RPT2habWRqWEYv
+            bS90WWswTHpIOUpoYm5POENlclBwazAKLS0tIEZ4UC9pcjdaVmdmVllBTm1TT2NC
+            eW84TExtdjVhbmY4NU1aSjlwNUloR3MKbiocZeG0Kpke2hNrLcCFCWNATciRUpOs
+            5wFKh7M5uMsEcXLctWTj9uK1ksKs/uvxKsrBI3ThEqNBAmMZG0Um4g==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1v3rwucwe2luzsp2uv834gt9tktf95qcvw78fsg6t2k2fq07z8eas83rz5l
+    lastmodified: "2026-12-28T12:50:57Z"
+    mac: ENC[AES256_GCM,data:lbtQUhByx3iW+kLPlIEgHlHQ3sahnumpUfsMrnZjscAF6tV7hIeB6AuMLD/DkFZAX4Lfo/5ruD9zF52ABEwnX5mj8s69d10aTo82YTwqS+zoMTaNqTRre6zgGPEX+0/tm26QqQiPiKOPKj+PvOlZC/gbA2tBMxWE2f9MPLmHS/U=,iv:44hMDk2rLLr0LKm0sMLRzmctNFTaTGm0N1T97qXFFZs=,tag:EwJFYQ6WTEu8KHhNxe5cgg==,type:str]
+    pgp:
+        - created_at: "2026-12-28T12:50:57Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4DQpCznbTCqGUSAQdABwUB8SMlqSRFh+sFwkAJyhcXrMxAjMQXMkjb1FT4AgYw
+            HpAysuwqO6u6tDNmkjXqHPZUeR4h2uvX/hdMthpFII1im0YV6aCUOa9OQK7GJw3z
+            0l4BXGf9dFKdlV6WTaG7lEOVZosRIuj2Il/2y8Aw9OHx2LFY9Emq/V7/sI7TWTL3
+            KGkRDZ0JziYWTbx0fnITOaGibyM6psSsqjIW22mPcLO/zcj41CHS90BznG1XXpQ6
+            =XP/N
+            -----END PGP MESSAGE-----
+          fp: A6299C20250223DCDEBA5E2C933B9437A97A56B8
+        - created_at: "2026-12-28T12:50:57Z"
+          enc: |-
+            -----BEGIN PGP MESSAGE-----
+
+            hF4DQ7SwQDMschESAQdAyRagldIrrsOX2a1IBmw76g0GfabKIO9AsY/mRKPuK0ow
+            vH68Mo54blLnq3Q+ly7t/Kybuq91CaLj45b5mita9L7Xx12QuSQ45wmUD31a7D4a
+            0l4Bgp2RxlIGmIVHaN/7d/sQKB/zsABPJGiRitl3S3buLygUeNvF5U5gi5e/NRgt
+            UXeTeukopEp0o2T6051Ro4GQa9ssqChg/4/lrvkduTIyI3AhMVOpyQG9NjNDWrca
+            =1FJv
+            -----END PGP MESSAGE-----
+          fp: EB464A7593099F22362346E08979600F34814EC1
+    unencrypted_suffix: _unencrypted
+    version: 3.13.3

@@ -1,6 +1,11 @@
 # Requires the sops secrets support-agent/{token,anthropic_keys}
 # and personas.json + loop-examples.jsonl in /var/lib/containers-persistent/support-agent-personas
 {
+    sops.secrets."support-agent/anthropic_keys" = {
+        sopsFile = ../../../common/claude-keys.yaml;
+        key = "anthropic_keys";
+    };
+
     custom.services.support-agent.instances."support-agent" = {
         flakeInput = "support-agent";
 

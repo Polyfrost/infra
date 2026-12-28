@@ -1,4 +1,9 @@
 {
+    sops.secrets."plus/support/anthropic_keys" = {
+        sopsFile = ../../../common/claude-keys.yaml;
+        key = "anthropic_keys";
+    };
+
     custom.services.plus.instances = {
         # Production instance
         "plus" = {
