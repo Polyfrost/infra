@@ -951,11 +951,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797974817,
-        "narHash": "sha256-THxQuZLp2bZO9NIhl+Yo2eEHlHKoLJWwH+Ldeb/0xYo=",
+        "lastModified": 1798661332,
+        "narHash": "sha256-WNdj2mFWfZVFKz5/kG8w9pbQpuK6MoUq/YGlmAGNo70=",
         "owner": "Polyfrost",
         "repo": "PolyHelperV2",
-        "rev": "fd17e64d6dd3be935c6af55c1255067482ee393c",
+        "rev": "f47f255c6bec6a851b92aba9b3445845ff545fe2",
         "type": "github"
       },
       "original": {

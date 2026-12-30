@@ -5,7 +5,7 @@
 # upstream config.example.json on the first start), so they always win while anything not set here,
 # like the auto-created channels, is kept from the bot's own copy.
 #
-# Requires the sops secrets polyhelper-v2/{discord_token,anthropic_api_key,github_token,bridge_token,client_secret}.
+# Requires the sops secrets polyhelper-v2/{discord_token,anthropic_api_key,github_token,client_secret}.
 # The staff website is served at support.polyfrost.org through nginx.
 { config, ... }:
 {
@@ -21,7 +21,6 @@
         "polyhelper-v2/discord_token" = { };
         "polyhelper-v2/anthropic_api_key" = { };
         "polyhelper-v2/github_token" = { };
-        "polyhelper-v2/bridge_token" = { };
         "polyhelper-v2/client_secret" = { };
     };
 
@@ -29,7 +28,7 @@
     sops.templates."polyhelper-v2/config.json".content = builtins.toJSON {
         # Always wins over the bot's own copy, so bump it together with the settings below when upstream does.
         # If a migration changes a setting that's still here, the bot will restart in a loop
-        configVersion = 10;
+        configVersion = 11;
         discord = {
             token = config.sops.placeholder."polyhelper-v2/discord_token";
             serverId = "822066990423605249";
@@ -57,16 +56,9 @@
         modmail = {
             enabled = true;
             guildId = "1002229552921202759";
-            channelId = "1579521396780966030";
-            pingRoleId = "1579526495611650100";
             maxUploadMB = 10;
             attachmentsLocation = "./data/modmail";
             attachmentsMaxMB = 500;
-            polyplus = {
-                enabled = false;
-                apiUrl = "https://plus.polyfrost.org";
-                bridgeToken = config.sops.placeholder."polyhelper-v2/bridge_token";
-            };
         };
         web = {
             enabled = true;
