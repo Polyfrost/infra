@@ -1209,16 +1209,16 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1798660383,
-        "narHash": "sha256-kO7tZZOm0B1X85phu/0O6oHL7uvQIcYAPtl/JEu/FdU=",
+        "lastModified": 1798691026,
+        "narHash": "sha256-R6DrcV7g/iI14XivfxOJDc0Cc454kiqomtCtqSK+YI8=",
         "owner": "Polyfrost",
         "repo": "support-agent",
-        "rev": "9eb71b8181c84d9ca99102e465e703659d151a30",
+        "rev": "a213b45dbc5c0e21b365138f329be7fa952ea507",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v0.3.0",
+        "ref": "v0.4.0",
         "repo": "support-agent",
         "type": "github"
       }

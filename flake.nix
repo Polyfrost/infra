@@ -105,7 +105,7 @@
             };
         };
         support-agent = {
-            url = "github:Polyfrost/support-agent/v0.3.0";
+            url = "github:Polyfrost/support-agent/v0.4.0";
             inputs = {
                 nixpkgs.follows = "nixpkgs";
                 flake-utils.follows = "flake-utils";
