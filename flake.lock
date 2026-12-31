@@ -371,16 +371,16 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1798660372,
-        "narHash": "sha256-9nJMCychK5guoTWsxpJoSzjGZnN5lZVWX3wnnsnb4Ic=",
+        "lastModified": 1798704326,
+        "narHash": "sha256-XfbAqhiuXsGmrPF+4+FqQkykysZhGAybjVQc8mxlhV4=",
         "owner": "Polyfrost",
         "repo": "modmail",
-        "rev": "a443bbc583b4044940b83b8fa46f05a3d1d67738",
+        "rev": "8e3ebf09602af594be70c1b8064a90d1e78a24b1",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v0.2.0",
+        "ref": "v0.3.0",
         "repo": "modmail",
         "type": "github"
       }
@@ -768,16 +768,16 @@
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
-        "lastModified": 1798689633,
-        "narHash": "sha256-Hj4bAl1agCuVTQjDPeXTtKMNVUzwXoZd2ZwRGZ9PLFc=",
+        "lastModified": 1798703985,
+        "narHash": "sha256-BqReI6k6pppeU54XlwPskp2DsAV8tx1bq461Ur8hLfY=",
         "owner": "Polyfrost",
         "repo": "plus-backend",
-        "rev": "b775d29725f37ce683c6833d502b139c3b71d366",
+        "rev": "33ed4c4f77f26075490fcf2e92160ccf02551a2c",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v1.24.0",
+        "ref": "v1.25.0",
         "repo": "plus-backend",
         "type": "github"
       }
@@ -788,16 +788,16 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798674725,
-        "narHash": "sha256-WgwYD3HQwq2yzBkfyXJuim2arF5985WX18rzAicaD70=",
+        "lastModified": 1798703989,
+        "narHash": "sha256-gVmAdD/fFZLw//+gsdxsTfCcH61KIxl5+Tt/tzRNO7o=",
         "owner": "Polyfrost",
         "repo": "plus-admin-dashboard",
-        "rev": "9032b3ec1f7aa15223271a43f925e684e6dccc7c",
+        "rev": "262690433606aa085542d6a548456d59ca3731f7",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v2.5.1",
+        "ref": "v2.6.0",
         "repo": "plus-admin-dashboard",
         "type": "github"
       }
