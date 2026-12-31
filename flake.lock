@@ -788,16 +788,16 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798660377,
-        "narHash": "sha256-V3CBgTM80H7o8t4z5dg9/LjKzkZVwaAZiF1vUxdhaUU=",
+        "lastModified": 1798674725,
+        "narHash": "sha256-WgwYD3HQwq2yzBkfyXJuim2arF5985WX18rzAicaD70=",
         "owner": "Polyfrost",
         "repo": "plus-admin-dashboard",
-        "rev": "f1a3a59e0495bf9be2e71df5861bc2eca4c24e4a",
+        "rev": "9032b3ec1f7aa15223271a43f925e684e6dccc7c",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v2.5.0",
+        "ref": "v2.5.1",
         "repo": "plus-admin-dashboard",
         "type": "github"
       }
