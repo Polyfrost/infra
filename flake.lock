@@ -1109,11 +1109,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798621785,
-        "narHash": "sha256-1jZdLsenuY5nvU7+WCqmy65/XgqZNudenUdmkUj7R/0=",
+        "lastModified": 1798708126,
+        "narHash": "sha256-sT3h7y+LNJZb9RojEr6/eHUKUxtVo3RShpQ3IQosz60=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "dc0ed2f6afc305ab037ef68366c83e51af2ad3bf",
+        "rev": "a1f0647af3cee99ebb5588c72b326ec46437bd9f",
         "type": "github"
       },
       "original": {
@@ -1209,16 +1209,16 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1798701580,
-        "narHash": "sha256-/qmGlk4tgwLXLGWjoqtQhTnukoXJBJ/sfIcxMkdxQq0=",
+        "lastModified": 1798710101,
+        "narHash": "sha256-7kz1mRdKWZgMwpsm8FnTfA7SLTQuryZ1xu0jMkZzoiY=",
         "owner": "Polyfrost",
         "repo": "support-agent",
-        "rev": "26248ca240aaa8533bbb2015edc4f587ab532bd9",
+        "rev": "4f04a0ec1d0761dedb3f45192f967074d10892c0",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v0.4.1",
+        "ref": "v0.4.2",
         "repo": "support-agent",
         "type": "github"
       }
