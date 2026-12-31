@@ -58,7 +58,7 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        plus.url = "github:Polyfrost/plus-backend/v1.27.1";
+        plus.url = "github:Polyfrost/plus-backend/v1.28.0";
         plus-staging.url = "github:Polyfrost/plus-backend?ref=feat/phone-messages";
         ursa-minor = {
             # url = "github:NotEnoughUpdates/ursa-minor";
@@ -105,7 +105,7 @@
             };
         };
         support-agent = {
-            url = "github:Polyfrost/support-agent/v0.4.2";
+            url = "github:Polyfrost/support-agent/v0.5.0";
             inputs = {
                 nixpkgs.follows = "nixpkgs";
                 flake-utils.follows = "flake-utils";
