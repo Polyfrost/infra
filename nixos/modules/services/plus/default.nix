@@ -39,6 +39,7 @@ in
             its secrets). Each gets its own container and database in the postgres container. Set
             `support = true` to run the support system (SUPPORT_ENABLED) and hand it its secrets; it is off
             otherwise.
+            Set `exports = true` to build player data exports (needs a plus version with `export-worker`).
         '';
         default = { };
         type = lib.types.attrsOf lib.types.attrs;
