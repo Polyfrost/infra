@@ -58,7 +58,7 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        plus.url = "github:Polyfrost/plus-backend/v1.31.1";
+        plus.url = "github:Polyfrost/plus-backend/v1.32.0";
         plus-staging.url = "github:Polyfrost/plus-backend?ref=feat/phone-messages";
         ursa-minor = {
             # url = "github:NotEnoughUpdates/ursa-minor";
@@ -95,7 +95,7 @@
                 flake-utils.follows = "flake-utils";
             };
         };
-        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard/v2.10.1";
+        plus-admin-dashboard.url = "github:Polyfrost/plus-admin-dashboard/v2.11.0";
         plus-admin-dashboard-staging.url = "github:Polyfrost/plus-admin-dashboard";
         polyhelper = {
             url = "github:Polyfrost/PolyHelperV2";
@@ -105,7 +105,7 @@
             };
         };
         support-agent = {
-            url = "github:Polyfrost/support-agent/v0.8.0";
+            url = "github:Polyfrost/support-agent/v0.9.0";
             inputs = {
                 nixpkgs.follows = "nixpkgs";
                 flake-utils.follows = "flake-utils";

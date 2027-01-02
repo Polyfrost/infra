@@ -150,11 +150,11 @@
     },
     "crane_6": {
       "locked": {
-        "lastModified": 1798606803,
-        "narHash": "sha256-r7jU7z5o2wDXeO22PmBfFRp/z1HHUij20sVSKat+RNI=",
+        "lastModified": 1798855656,
+        "narHash": "sha256-tNlTiYDdCyfN2D4K/1s5tnHCWhNMFYEp2zA8SWGnco4=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "4686550ff7a79ed02bde8837276354f25a9a88fd",
+        "rev": "97cb2e7a72322b0a56616b375ff9b711af1f6381",
         "type": "github"
       },
       "original": {
@@ -768,16 +768,16 @@
         "treefmt-nix": "treefmt-nix_4"
       },
       "locked": {
-        "lastModified": 1798836838,
-        "narHash": "sha256-A5WTdb3s1ClfDP2JS2uk2/5NI1m/8uDYg/DILEmk7PY=",
+        "lastModified": 1798866510,
+        "narHash": "sha256-r+YxbgZoGh+cCoEMI7lVkXCKmz7ddtlfJfWljx2X0HY=",
         "owner": "Polyfrost",
         "repo": "plus-backend",
-        "rev": "d6342f6411e2b0d4775ccc4054479a857c818f17",
+        "rev": "b97b83082df9a83582ac93ad771d3ff2edb34889",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v1.31.1",
+        "ref": "v1.32.0",
         "repo": "plus-backend",
         "type": "github"
       }
@@ -788,16 +788,16 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1798850805,
-        "narHash": "sha256-7/XzaaXzyypCXay7kKT3Wba5qH5GE5OBKKS+OEjoeeM=",
+        "lastModified": 1798866079,
+        "narHash": "sha256-OMGO7rxL3/0b1txDCtRWRGeUFBRK3OMSJp+xycjSMzE=",
         "owner": "Polyfrost",
         "repo": "plus-admin-dashboard",
-        "rev": "07520f2158f5744cc7c8163adb73fd541be510f9",
+        "rev": "77648a89965dd6b21aaa9d6a1bf97a11d7a0a2f9",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v2.10.1",
+        "ref": "v2.11.0",
         "repo": "plus-admin-dashboard",
         "type": "github"
       }
@@ -1209,16 +1209,16 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1798850903,
-        "narHash": "sha256-DhkxY1dkb1NKCRy67hUhI1Luatgp4SXuXGOJMbDR/qI=",
+        "lastModified": 1798866069,
+        "narHash": "sha256-NbSnxw2O2xQX3czCWMzB0cSAF6ldLnc9f7hlgLyLi6E=",
         "owner": "Polyfrost",
         "repo": "support-agent",
-        "rev": "a8786e06ac5da472ce16686de3911f1d5e3a4946",
+        "rev": "6c84fc838f8b6aa6ec2106870562ed34f85f1a71",
         "type": "github"
       },
       "original": {
         "owner": "Polyfrost",
-        "ref": "v0.8.0",
+        "ref": "v0.9.0",
         "repo": "support-agent",
         "type": "github"
       }
