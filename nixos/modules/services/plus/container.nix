@@ -13,6 +13,17 @@ let
     hasRenderService = pkgs' ? render-service;
     # Unmodified, so it comes from Cachix: building it here needs over 10 GB of memory
     plus = pkgs'.default;
+
+    # For jobs that may be slow but must never slow plus down
+    backgroundLimits = {
+        CPUQuota = "25%";
+        CPUWeight = "idle";
+        IOWeight = 1;
+        MemoryHigh = "384M";
+        MemoryMax = "512M";
+        MemorySwapMax = 0;
+        TasksMax = 64;
+    };
 in
 {
     # Plus's sqlx pool drops and reopens connections under load (acquire timeout, 30 min lifetime). Straight
@@ -108,8 +119,8 @@ in
         };
     };
 
-    # Builds player data exports (GDPR), which staff queue in the admin panel. It may be slow but must never slow
-    # plus down: running out of memory only fails the export
+    # Builds player data exports (GDPR), which staff queue in the admin panel. Running out of memory only fails the
+    # export
     systemd.services.plus-exports = lib.mkIf (plusInstance.exports or false) {
         wantedBy = [ "multi-user.target" ];
         after = [
@@ -136,13 +147,6 @@ in
             CacheDirectory = "plus-exports";
             CacheDirectoryMode = "0700";
 
-            CPUQuota = "25%";
-            CPUWeight = "idle";
-            IOWeight = 1;
-            MemoryHigh = "384M";
-            MemoryMax = "512M";
-            MemorySwapMax = 0;
-            TasksMax = 64;
             # The largest zip or stored file
             LimitFSIZE = "20G";
 
@@ -150,7 +154,33 @@ in
             RestartSec = "30s";
 
             ExecStart = "${lib.getExe plus} export-worker";
+        }
+        // backgroundLimits;
+    };
+
+    # Deletes personal data past its time limit
+    systemd.services.plus-retention = lib.mkIf (plusInstance.retention or false) {
+        # Clear of the Postgres backups at 00:30 and 06:30
+        startAt = "*-*-01 03:00 UTC";
+        after = [
+            "network-online.target"
+            "pgbouncer.service"
+        ];
+        wants = [
+            "network-online.target"
+            "pgbouncer.service"
+        ];
+
+        environment = {
+            inherit (config.systemd.services.plus.environment) DATABASE_URL RUST_LOG;
         };
+
+        serviceConfig = {
+            Type = "oneshot";
+            DynamicUser = true;
+            ExecStart = "${lib.getExe plus} enforce-retention";
+        }
+        // backgroundLimits;
     };
 
     systemd.services.plus-render = lib.mkIf hasRenderService {

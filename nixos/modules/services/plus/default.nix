@@ -40,6 +40,7 @@ in
             `support = true` to run the support system (SUPPORT_ENABLED) and hand it its secrets; it is off
             otherwise.
             Set `exports = true` to build player data exports (needs a plus version with `export-worker`).
+            Set `retention = true` to delete old personal data once a month (needs `enforce-retention`).
         '';
         default = { };
         type = lib.types.attrsOf lib.types.attrs;
